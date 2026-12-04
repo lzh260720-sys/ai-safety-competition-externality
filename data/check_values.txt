@@ -1,0 +1,133 @@
+Figure 2 (Section 5.1)
+  [OK ] cooperation x: computed 2.128427, paper 2.128
+  [OK ] cooperation s_U: computed 1.631075, paper 1.631
+  [OK ] cooperation s_T: computed 1.120249, paper 1.12
+  [OK ] social optimum s_T: computed 1.664815, paper 1.665
+  [OK ] social optimum x: computed 1.187876, paper 1.188
+  [OK ] M=20 Lambda*: computed 1.843781, paper 1.844
+  [OK ] M=20 x: computed 2.711819, paper 2.712
+  [OK ] M=20 s_U: computed 1.436611, paper 1.437
+  [OK ] M=20 s_T: computed 0.925785, paper 0.926
+wrote data/fig2a_allocation_vs_M.csv (81 rows)
+  reference line: socially optimal s_T = 1.664815
+  [OK ] layer 1 (partial internalization): computed 0.544566, paper 0.545
+  [OK ] layer 2 (competition): computed 0.194464, paper 0.194
+  [OK ] total gap: computed 0.739030, paper 0.739
+wrote data/fig2b_three_levels.csv (3 rows)
+Figure 3 (Sections 5.2-5.3)
+  [OK ] Proposition C threshold log(30/18): computed 0.510826, paper 0.510826
+  [OK ] B_safe=0.5 s_U: computed 0.500000, paper 0.5
+  [OK ] B_safe=0.5 s_T: computed 0.000000, paper 0.0
+  [OK ] B_safe=0.8 s_U: computed 0.607217, paper 0.607217
+  [OK ] B_safe=0.8 s_T: computed 0.096391, paper 0.096391
+wrote data/fig3a_safety_budget.csv (302 rows)
+  reference line: B_safe = log(30/18) = 0.510826
+wrote data/fig3b_psiT.csv (76 rows)
+  [OK ] crossing psi_T: computed 0.762633, paper 0.763
+  [OK ] s_T at psi_T=1: computed 1.171311, paper 1.171
+  reference line: cooperative s_T = 1.120249; crossing point psi_T = 0.762633
+Figure 4 (Section 5.4; values must equal Table C3)
+  [OK ] n=2 case 1 s_T: computed 0.925785, paper 0.926
+  [OK ] n=2 case 1 harm: computed 28.527851, paper 28.53
+  [OK ] n=2 case 2 s_T: computed 0.925785, paper 0.926
+  [OK ] n=2 case 2 harm: computed 28.527851, paper 28.53
+  [OK ] n=2 case 3 s_T: computed 0.925785, paper 0.926
+  [OK ] n=2 case 3 harm: computed 28.527851, paper 28.53
+  [OK ] n=3 case 1 s_T: computed 0.942973, paper 0.943
+  [OK ] n=3 case 1 harm: computed 42.062568, paper 42.06
+  [OK ] n=3 case 2 s_T: computed 0.652685, paper 0.653
+  [OK ] n=3 case 2 harm: computed 56.229749, paper 56.23
+  [OK ] n=3 case 3 s_T: computed 0.592847, paper 0.593
+  [OK ] n=3 case 3 harm: computed 39.798114, paper 39.8
+  [OK ] n=4 case 1 s_T: computed 0.965549, paper 0.966
+  [OK ] n=4 case 1 harm: computed 54.831488, paper 54.83
+  [OK ] n=4 case 2 s_T: computed 0.504528, paper 0.505
+  [OK ] n=4 case 2 harm: computed 86.945855, paper 86.95
+  [OK ] n=4 case 3 s_T: computed 0.365851, paper 0.366
+  [OK ] n=4 case 3 harm: computed 49.939652, paper 49.94
+  [OK ] n=6 case 1 s_T: computed 0.999550, paper 1.0
+  [OK ] n=6 case 1 harm: computed 79.497752, paper 79.5
+  [OK ] n=6 case 2 s_T: computed 0.327445, paper 0.327
+  [OK ] n=6 case 2 harm: computed 155.684844, paper 155.68
+  [OK ] n=6 case 3 s_T: computed 0.046363, paper 0.046
+  [OK ] n=6 case 3 harm: computed 68.738073, paper 68.74
+  [OK ] n=8 case 1 s_T: computed 1.021828, paper 1.022
+  [OK ] n=8 case 1 harm: computed 103.661717, paper 103.66
+  [OK ] n=8 case 2 s_T: computed 0.221636, paper 0.222
+  [OK ] n=8 case 2 harm: computed 230.747618, paper 230.75
+  [OK ] n=8 case 3 s_T: computed 0.000000, paper 0.0
+  [OK ] n=8 case 3 harm: computed 72.000000, paper 72.0
+wrote data/fig4_nfirms.csv (5 rows)
+  reference line in panel (a): two-firm cooperative s_T = 1.120
+Figure 5 (Section 5.5; copied from Tables F9 and F8)
+wrote data/fig5a_decomposition.csv (11 rows)
+  components sum to 3.716; Table F9 net is +3.715 (rounding). Plot the net bar as +3.715.
+wrote data/fig5b_speed_gain.csv (4 rows)
+Figure 6 (Section 6.2; copied from Tables F2, F5, F4)
+wrote data/fig6a_liability_tiers.csv (81 rows)
+wrote data/fig6b_insurance_unpaid.csv (18 rows)
+  note: a = 1.5 and a = 2.0 coincide in Table F5; use distinct markers so both remain visible
+wrote data/fig6c_negligence.csv (6 rows)
+Figure 7 (Section 6.3)
+wrote data/fig7a_regimes.csv (111 rows)
+  [OK ] both covered, strong: peak: computed 10.958529, paper 10.96
+  [OK ]   at floor: computed 1.620179, paper 1.62
+  [OK ] firm 1 only, strong: peak: computed 5.749236, paper 5.75
+  [OK ]   at floor: computed 1.675890, paper 1.68
+  [OK ] both covered, weak: plateau: computed 3.265732, paper 3.27
+  [OK ] both covered, weak: s_T on plateau: computed 1.030380, paper 1.03
+  [OK ] weak + nominal at floor 2.2: computed -8.840027, paper -8.84
+  [OK ] both covered, strong at floor 2.2: computed 4.545897, paper 4.55
+wrote data/fig7b_leakage.csv (79 rows)
+  [OK ] floor 0.0: H_T: computed 1.530982, paper 1.531
+  [OK ] floor 0.0: firm 1 share %: computed 40.789280, paper 40.8
+  [OK ] floor 1.0: H_T: computed 1.490895, paper 1.491
+  [OK ] floor 1.0: firm 1 share %: computed 40.269625, paper 40.3
+  [OK ] floor 1.5: H_T: computed 1.406532, paper 1.407
+  [OK ] floor 1.5: firm 1 share %: computed 38.196071, paper 38.2
+  [OK ] floor 2.0: H_T: computed 1.381768, paper 1.382
+  [OK ] floor 2.0: firm 1 share %: computed 35.749801, paper 35.7
+  [OK ] floor 2.5: H_T: computed 1.394945, paper 1.395
+  [OK ] floor 2.5: firm 1 share %: computed 32.958126, paper 33.0
+  [OK ] floor 3.0: H_T: computed 1.433406, paper 1.433
+  [OK ] floor 3.0: firm 1 share %: computed 29.814070, paper 29.8
+  [OK ] floor 3.5: H_T: computed 1.490189, paper 1.49
+  [OK ] floor 3.5: firm 1 share %: computed 26.284269, paper 26.3
+  [OK ] floor 3.9: H_T: computed 1.546526, paper 1.547
+  [OK ] floor 3.9: firm 1 share %: computed 23.142153, paper 23.1
+  [OK ] minimum H_T: computed 1.381645, paper 1.382
+  minimum at floor 2.05 (paper: near 2.05)
+  reference line in panel (b): H_T without a floor = 1.530982
+Figure C1 (Appendix C.2; endpoints must equal Table C1)
+  [OK ] K_T=36 fixed_budget x: computed 1.663766, paper 1.664
+  [OK ] K_T=36 fixed_budget s_T: computed 1.737234, paper 1.737
+  [OK ] K_T=36 fixed_budget s_S: computed 1.044087, paper 1.044
+  [OK ] K_T=36 fixed_budget B: computed 6.000000, paper 6.0
+  [OK ] K_T=36 xi_2 x: computed 1.781228, paper 1.781
+  [OK ] K_T=36 xi_2 s_T: computed 1.755947, paper 1.756
+  [OK ] K_T=36 xi_2 s_S: computed 1.062799, paper 1.063
+  [OK ] K_T=36 xi_2 B: computed 6.173599, paper 6.174
+  [OK ] K_T=36 xi_0.5 x: computed 1.930527, paper 1.931
+  [OK ] K_T=36 xi_0.5 s_T: computed 1.780247, paper 1.78
+  [OK ] K_T=36 xi_0.5 s_S: computed 1.087100, paper 1.087
+  [OK ] K_T=36 xi_0.5 B: computed 6.395800, paper 6.396
+  [OK ] K_T=36 xi_0 x: computed 2.128427, paper 2.128
+  [OK ] K_T=36 xi_0 s_T: computed 1.813396, paper 1.813
+  [OK ] K_T=36 xi_0 s_S: computed 1.120249, paper 1.12
+  [OK ] K_T=36 xi_0 B: computed 6.693147, paper 6.693
+wrote data/figC1_resource_regimes.csv (73 rows)
+  baseline at K_T=18: x = 2.128427, s_S = 1.120249 (panels show changes from these)
+Figure C2 (Appendix C.4; endpoints must equal Table C2, panel A)
+wrote data/figC2_unilateral.csv (37 rows)
+  [OK ] only firm 1: industry T incidents: computed 0.613846, paper 0.614
+  [OK ] both: industry T incidents: computed 0.436474, paper 0.436
+  [OK ] only firm 1: firm 1 share %: computed 45.981822, paper 46.0
+  [OK ] only firm 1: firm 2 s_T: computed 0.926765, paper 0.927
+  [OK ] both: firm 2 s_T: computed 1.522173, paper 1.522
+  [OK ] K_T=18 incidents: computed 0.792440, paper 0.792
+Figure C3 (copied from Table C4)
+wrote data/figC3_two_country.csv (18 rows)
+Figure F1 (copied from Table F3A, accounting A)
+wrote data/figF1_frontier.csv (24 rows)
+  each row is a breakpoint: for any ceiling at or above it (up to the next breakpoint) the listed policy is optimal
+ALL CHECKS PASSED

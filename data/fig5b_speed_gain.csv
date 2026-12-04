@@ -1,0 +1,5 @@
+channel,burden,gain_min,gain_max,label
+No catastrophe,Half of public loss (baseline),3.684000,3.762000,+3.684 to +3.762
+No catastrophe,Full public loss,0.388000,0.388000,+0.388
+Catastrophe on,Half of public loss (baseline),4.113000,4.113000,+4.113
+Catastrophe on,Full public loss,1.137000,1.163000,+1.137 to +1.163
