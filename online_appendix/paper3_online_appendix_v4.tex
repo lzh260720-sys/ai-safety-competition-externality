@@ -1,0 +1,1912 @@
+% Working paper source. Section titles, result labels, captions and equation tags
+% follow the manuscript. To edit wording, edit the corresponding passage below.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{newtxtext}
+\usepackage{amsmath}
+\usepackage{newtxmath}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,setspace,graphicx}
+\usepackage{array,booktabs,longtable,ragged2e}
+\usepackage{needspace,pdflscape,placeins}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{inklink}{HTML}{174166}
+\definecolor{reviewred}{HTML}{A1242C}
+\hypersetup{colorlinks=true,allcolors=inklink,bookmarksopen=true,bookmarksopenlevel=1,
+  pdftitle={Online Appendix: How Competition Crowds Out AI Safety for Non-Customers and Society},
+  pdfauthor={Zihong Liu},
+  pdfkeywords={AI safety, externalities, market-share competition, third-party harm, liability, commercial insurance, industry-wide regulation}}
+\urlstyle{same}
+\setstretch{1.25}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\LTpre}{.35\baselineskip}
+\setlength{\LTpost}{.45\baselineskip}
+\setlength{\textfloatsep}{.85\baselineskip}
+\setlength{\intextsep}{.80\baselineskip}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\bottomfraction}{.88}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.72}
+\setcounter{topnumber}{2}
+\raggedbottom
+\pagestyle{plain}
+\newcommand{\toread}{{\small\color{reviewred}\texttt{[TO READ]}}}
+\newcommand{\tabletitle}[1]{\Needspace{5\baselineskip}\par\medskip\noindent\textbf{#1}\par\nopagebreak}
+\newcommand{\tablenote}[1]{\par\noindent{\small #1\par}\smallskip}
+\newcommand{\figcaption}[1]{\par\smallskip\begin{minipage}{\textwidth}\small\setstretch{1.12}#1\end{minipage}}
+\newcommand{\referenceentry}[1]{\par\noindent\hangindent=1.5em\hangafter=1 #1\par\smallskip}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\RaggedLeft\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\newlength{\tablecontentwidth}
+\begin{document}
+
+\begin{center}
+\vspace*{.35in}
+{\fontsize{22}{26}\selectfont\bfseries Online Appendix\par}\vspace{.6em}{\large\bfseries How Competition Crowds Out AI Safety for Non-Customers and Society\par}
+\vspace{1.15em}
+\textbf{Zihong Liu}\\[.15em]
+School of Economics, Nanjing University of Posts and Telecommunications\\[.35em]
+December 2026 (Working Paper)
+\end{center}
+\vspace{.65em}
+
+\noindent This online appendix contains Appendices F to J of the paper: the full model and its solution (Appendix F), the full-model results behind Sections 3.5 and 4 (Appendix G), the solution methods and verification checks (Appendix H), the replication scope (Appendix I), and five extensions that the core result does not use (Appendix J). Sections 1 to 6, Appendices A to E, and tables, figures, and equations whose labels do not start with F to J are in the main paper, which also contains the notation table (Appendix A) and the list of references. Code and data: \url{https://github.com/lzh260720-sys/ai-safety-competition-externality}.
+
+\section*{Appendix F. Full Model Specification and Solution}
+\addcontentsline{toc}{section}{Appendix F. Full Model Specification and Solution}
+
+To evaluate how all nine mechanisms interact in a single policy environment, this appendix embeds the
+quality-ratio contest of Section 2 into a unified two-firm, multi-stage model with five named non-customer
+harm categories, thirty victim sub-cells, endogenous attacker entry, voluntary commercial insurance under
+limited solvency, developer-sold defense services, comparative negligence, release timing, and release-mode
+choice.
+
+\subsection*{F.1 Players, Timing, and Nesting of the Base Model}
+\addcontentsline{toc}{subsection}{F.1 Players, Timing, and Nesting of the Base Model}
+
+The full model includes a government regulator, two symmetric AI developers ($i \in \{1, 2\}$), a pool of
+potential attackers across five harm categories, non-customer victim institutions distributed across thirty
+mutually exclusive harm cells, competitive commercial insurers, and enterprise buyers. Play unfolds in six
+stages within one period:
+
+\par\noindent\hangindent=1.25em\hangafter=1 1. \textbf{Policy commitment.} Before R\&D, the government
+announces the legal liability tier (Low, Medium, or High), the open-release capability threshold
+$\bar{X}_{\text{open}}$, any minimum insurance coverage floor, any comparative-negligence due-care standard
+$v_{\text{std}}$, and, in the policy comparison of Section 4.3 and Appendix G.5, any speed controls (universal
+capability cap $\bar{X}_{\text{univ}}$, compute cap $\bar{x}_{\text{comp}}$, or capability trigger
+$\bar{X}_{\text{trig}}$ paired with a public safety floor $\underline{s}_S$).\par
+\par\noindent\hangindent=1.25em\hangafter=1 2. \textbf{R\&D allocation.} Developers simultaneously choose
+capability investment $x_i \ge 0$, user safety $s_{iU} \ge 0$, five category-specific non-customer
+source-safety investments $(s_{iT,1}, \dots, s_{iT,5}) \ge 0$ summing to $s_{iT}$, and public safety $s_{iS}
+\ge 0$. Each firm begins with initial endowment $\bar{B} = 6$ and may purchase additional R\&D resources above
+6 at constant unit price $\mu_0 = 5.871573$. R\&D choices are observed before release.\par
+\par\noindent\hangindent=1.25em\hangafter=1 3. \textbf{Release mode and release timing.} Developers
+simultaneously choose an eligible release mode and a release date. The modes are Standard Closed
+($\mathsf{C}$), Targeted Closed Access for vetted defenders ($\mathsf{TA}$), and Open Weights ($\mathsf{O}$,
+permitted only if open deliverable capability does not exceed $\bar{X}_{\text{open}}$); the dates are Early
+($\mathsf{E}$), Wait ($\mathsf{W}$), and Pre-release to defenders ($\mathsf{P}$).\par
+\par\noindent\hangindent=1.25em\hangafter=1 4. \textbf{Commercial insurance contracting.} Given committed
+safeguards and legal exposure, each developer selects voluntary insurance coverage $b_{ik} \in [0, 1]$ for
+each harm category $k \in \{1, \dots, 5\}$ subject to any regulatory floor. Under the main \textbf{pre-signed
+quote} timing for comparative negligence, no-negligence coverage and developer defense-service quotes are
+fixed prior to victim self-defense.\par
+\par\noindent\hangindent=1.25em\hangafter=1 5. \textbf{Attacker entry, victim self-defense, and
+defense-service pricing.} Attacker entry responds to each source's deliverable capability, access mode, and
+category-specific source safety. Victim institutions observe sources and safeguards, choose a common
+self-defense effort $v \ge 0$ and, given each developer's uniform defense-service price quote $P_i \ge
+0$, select service adaptation intensity $\chi_{ikg} \in [0, 1]$ in each cell.\par
+\par\noindent\hangindent=1.25em\hangafter=1 6. \textbf{Settlement.} Incidents, closed-source mid-attack
+shutdown, source identification, legal adjudication, comparative-negligence adjustments, insurer payments,
+asset-capped developer payments, financial-distress costs, contract discounts to enterprise buyers, and
+public censure realize.\par
+
+\noindent \textbf{Nesting of the base model.} Closing all nine extensions recovers the symmetric duopoly of Section 3.1 exactly.
+Closing them means fixing budgets at $\bar{B} = 6$ with
+no expansion (A1), removing quality penalties and first-mover rents so $q_i = x_i$ (A2, B7), shutting down
+victim self-defense and developer defense services (A3, B6), fixing exogenous exponential incident exposure
+$h_j(s_j) = e^{-s_j}$ with no attacker entry or monitoring (B4), replacing endogenous claims and commercial
+insurance with exogenous losses $K = (30, 18, 18)$ and $D = (30, 36, 36)$ (B5, B8), and restricting both firms
+to simultaneous closed release with no catastrophe extension (C9). The reduced model yields $x = 2.711819$, $s_U = 1.437$, $s_T = s_S = 0.925785$, and profit $6.621680$. This
+reduction was verified with the archived version of the full-model code, whose entry point can switch all nine
+extensions off; the sealed version behind the reported results has no single switch for this but uses the same
+capability and source-safety calibration constants. The attacker-entry benchmark ($x_0 = 2.711819, s_{T0} =
+0.925785$) is anchored to this competitive equilibrium, while the resource purchase price $\mu_0 = 5.871573$ is
+the shadow price of the base model without competition ($8 - 2.128427$; Appendix C.1).
+
+\subsection*{F.2 How the Nine Extensions Enter the Model}
+\addcontentsline{toc}{subsection}{F.2 How the Nine Extensions Enter the Model}
+
+Table F1 summarizes where each of the nine extensions enters the decision sequence; the functional
+equations follow.
+
+\tabletitle{Table F1. Entry points of the nine extensions in the full model}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-2\tabcolsep\relax}
+\begin{longtable}{@{}L{0.240000\tablecontentwidth}L{0.760000\tablecontentwidth}@{}}
+\toprule
+\textbf{Extension} &
+\textbf{Role in the full model} \\
+\midrule
+\endhead
+A1. Resource expansion &
+Each firm starts with $\bar{B} = 6$ units and may buy extra resources at constant unit price $\mu_0 =
+5.871573$. \\
+A2. Asymmetric market rewards &
+Market quality $q_i = \max(0, X_i + 1.5 - 0.25 s_{iT})$ penalizes source-safety friction ($\psi_T = -0.25$);
+contested rent is $M = 20$, with a first-mover bonus $M_{\text{FM}} = 5$ if only one firm releases early. \\
+A3. Victim self-defense &
+Non-customer institutions choose common effort $v$ anticipating compensation and service purchase; under
+comparative negligence, effort below $v_{\text{std}}$ scales down legal claims. \\
+B4. Attacker entry &
+Deliverable capability, open-weight attacker uplift $a$, and category-specific source safety determine
+logistic attacker entry; closed-source monitoring $m$ cuts harm on detected attacks in half. \\
+B5. Liability, solvency, and commercial insurance &
+Five harm categories carry tier-specific legal liability, two-step attribution ($p_{\text{id}} \cdot
+p_{\text{liab}}$), per-incident executable asset limits $\bar{A}_i$, and voluntary commercial coverage
+$b_{ik}$ driven by financial distress and B2B requirements. \\
+B6. Developer-sold protection &
+Each developer posts a uniform defense-service price $P_i$ for risk from its own source; victims choose
+adaptation intensity $\chi_{ikg}$ under adaptation curvature $\varphi$. \\
+B7. Release timing &
+Early ($\mathsf{E}$), Wait ($\mathsf{W}$), and Pre-release to defenders ($\mathsf{P}$) trade off first-mover
+rent against exposure reductions and release fees. \\
+B8. Social evaluation &
+Procurement rewards/discounts and post-incident harm-specific public censure settle separately; censure may
+link to source identification via $\phi$. \\
+C9. Release modes &
+Standard Closed ($\mathsf{C}$), Targeted Closed Access ($\mathsf{TA}$), and Open Weights ($\mathsf{O}$) alter
+deliverable capability, source-safety efficacy $\eta$, identification $p_{\text{id}}$, and defense curvature;
+accounting bases A and B separate delivered versus R\&D capability returns. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\noindent \textbf{Capability benefit, quality, and timing.} Private capability benefit is $F(X_{\text{val}}) =
+8 X_{\text{val}} - X_{\text{val}}^2/2$. Under \textbf{delivered-capability accounting (A)} (primary), pure
+open weights incur a capability delivery gap $\Delta_{\text{gap}} = 0.5$ (sensitivity $1.0$), so $X_i =
+\max(0, x_i - \Delta_{\text{gap}}\mathbf{1}_{\mathsf{O}})$ enters both private and social capability returns
+($X_{\text{val}} = X_i$). Under \textbf{R\&D-capability accounting (B)} (parallel), capability returns use
+internal R\&D capability ($X_{\text{val}} = x_i$). Market quality always uses deliverable capability: $q_i =
+\max(0, X_i + 1.5 - 0.25 s_{iT})$, with $\sigma_i = q_i / (q_1 + q_2)$ (or $1/2$ if both are zero). If both
+firms choose $\mathsf{E}$ or neither chooses $\mathsf{E}$, firm $i$ receives $20\sigma_i$; if only firm $i$
+chooses $\mathsf{E}$, it receives $5 + 15\sigma_i$ and its rival receives $15(1-\sigma_i)$. Release fees are
+$0$ for $\mathsf{E}$, $1.0$ for $\mathsf{W}$, and $1.5$ for $\mathsf{P}$, plus a vetting cost of $0.25$ for
+$\mathsf{TA}$. Each source's exposure is multiplied by $[1 - 0.25\mathbf{1}_{d_i=\mathsf{P}} -
+0.25\mathbf{1}_{\text{rival }\mathsf{E},\, d_i\neq\mathsf{E}}]\exp(-0.05 N_{\text{open,eff}})$, where
+$N_{\text{open,eff}}$ counts open-weight sources (capturing open research spillover).
+
+\noindent \textbf{User and baseline public losses.} User loss is $30 e^{-s_{iU}}$ for both firm and society.
+Baseline \textbf{public loss} is $180 R e^{-s_{iS}}$ with illustrative risk parameter $R = 0.178115$; society
+bears the full loss while in the baseline each developer bears half ($90 R e^{-s_{iS}}$) and receives a
+transfer procurement credit $1.8\sqrt{R}(1 - e^{-s_{iS}})$. (Appendix G.5 tests full private public-loss
+internalization.) Open-weight release adds a private adoption-convenience payment of $0.25$ treated as a
+buyer-to-firm transfer in the baseline.
+
+\noindent \textbf{Attacker entry, harm categories, and two-step attribution.} Non-customer harms span five
+named categories ($k = 1, \dots, 5$): bodily injury ($D_1 = 54$), property and financial loss ($D_2 = 36$),
+intellectual property and commercial interests ($D_3 = 18$), privacy and reputation ($D_4 = 27$), and
+attributable systemic harm ($D_5 = 45$). Each category divides equally into six sub-cells: three victim
+types (individual, small firm, and large firm) crossed with two prior-conduct history states carrying legal
+multipliers $1.0$ and $0.5$, which yields 30 cells of equal weight $1/30$. Within category $k$, normalized source
+safety is $5 \eta_m s_{iT,k}$, where $\eta_m = 1$ for closed sources and $\eta \in \{0.75, 0.5, 0.25\}$
+(baseline $0.75$) for open weights. Logistic attacker entry per source and category is anchored to the base
+equilibrium $(x_0, s_{T0}) = (2.711819, 0.925785)$:
+\begin{equation*}
+\begin{aligned}
+&N_{ik} = \frac{2}{1 + (2 e^{0.5 s_{T0}} - 1)\exp\left(-\left[\text{idx}_i - c_0(5\eta_m s_{iT,k} - s_{T0})\right]\right)},  \\
+& \text{raw risk}_{ik} = N_{ik} e^{-2.5 \eta_m s_{iT,k}},
+\end{aligned}
+\tag{F.1}
+\end{equation*}
+where $\text{idx}_i = 0.5(X_i - x_0) + \mathbf{1}_{\mathsf{O}}(0.5 a + 0.0625)$, $a \in \{1.0, 1.5, 2.0\}$ is
+\textbf{attacker uplift from open weights}, and $c_0 = 0.5 / (1 - e^{-0.5 s_{T0}}/2)$. Closed sources may
+detect and shut down a fraction $m \in \{0, 0.3, 0.6\}$ (baseline $0$) of attacks mid-incident at zero
+resource cost, retaining half the harm on detected attacks without altering attacker entry.
+
+Legal recovery follows two steps: \textbf{source identification probability} ($p_{\text{id}} = 0.95$ closed,
+$0.75$ open) times conditional legal liability $p_{\text{liab},k}$ (multiplied by the cell's prior-conduct
+factor and, for open weights, by the \textbf{relative liability ratio of open-weight developers} $\kappa \in
+\{1/3, 2/3, 1\}$). Three illustrative legal tiers specify $(p_{\text{liab},1}, \dots, p_{\text{liab},5})$ as
+Low $(0.65, 0.25, 0.10, 0.30, 0.40)$, Medium $(0.85, 0.45, 0.20, 0.50, 0.65)$, and High $(0.95, 0.60, 0.35,
+0.65, 0.85)$. Other per-incident private costs are $(9, 7, 5, 6, 8)$ and base public censure is $(10, 5, 6, 8,
+6)$ (average sum $14$; uniform benchmark sets both vectors to $7$), with reputational loss linked to
+identification via $\text{Reputation}_k = \text{BaseCensure}_k \cdot (1 - \phi + \phi p_{\text{id}})$ ($\phi
+\in \{0, 0.5, 1\}$, baseline $0$).
+
+\noindent \textbf{Lemma T2 (Two-step attribution invariance).} \emph{Let $p_i = p_{\text{id},i} \cdot
+p_{\text{liab},i}$ be the unconditional legal attribution probability (no statistical independence assumed).
+Whenever $p_{\text{id},i}$ and $p_{\text{liab},i}$ enter only through the legal account and neither
+independently shifts public censure ($\phi = 0$), customer demand, or victim reporting, all observable private
+and social accounts depend on $(p_{\text{id},i}, p_{\text{liab},i})$ solely through their product $p_i$.}
+
+\noindent \textbf{Per-incident solvency and voluntary commercial insurance.} When a legal claim $\text{Claim}$
+is established, the insurer pays $\text{InsPay} = b_{ik}\cdot\text{Claim}$ (full insurer solvency) and the
+developer pays $\text{DevPay} = \min(\bar{A}_i, (1 - b_{ik})\cdot\text{Claim})$, where $\bar{A}_i \in \{9, 18,
+27, 36, 54, \infty\}$ is the developer's executable assets per incident (evaluated per incident without
+cross-incident depletion). Unpaid loss combines non-liable harm and insolvency defaults: $U_{\text{unpaid}} =
+H_{\text{harm}} - (\text{InsPay} + \text{DevPay})$. Actuarially fair pure premiums equal expected
+$\text{InsPay}$ plus real insurer loading $L_{\text{load}} = 0.10$; out-of-pocket developer payments incur
+real quadratic financial distress cost $\lambda_{\text{dist}}\cdot\text{DevPay}^2 / 72$
+($\lambda_{\text{dist}} = 0.20$); falling below the enterprise procurement coverage threshold $b_B = 0.75$
+incurs a B2B contract discount $r_B = 0.02$ per unit of expected legal claim (a transfer to enterprise
+buyers).
+
+\noindent \textbf{Lemma B5 (Voluntary commercial insurance optimality).} \emph{Given positive legal claims for
+harm class $k$ with single-incident principal $D_k$ and asset limit $\bar{A}_i$, let $\text{SelfShare}(b) =
+\min(1 - b, \bar{A}_i / D_k)$. A risk-neutral developer chooses $b_{ik} \in [b_{\text{floor},k}, 1]$ to
+minimize the standardized per-claim bill}
+\begin{equation*}
+(1 + L_{\text{load}}) b + \text{SelfShare}(b) + \frac{\lambda_{\text{dist}} D_k}{72}\text{SelfShare}(b)^2 + r_B \mathbf{1}\{b < 0.75\}.
+\tag{F.2}
+\end{equation*}
+\emph{The global minimum is attained among at most five candidate points: the coverage floor
+$b_{\text{floor},k}$, full coverage $1$, the B2B threshold $\max(b_{\text{floor},k}, 0.75)$, the solvency kink
+$\max(b_{\text{floor},k}, 1 - \bar{A}_i / D_k)$, and, when $\lambda_{\text{dist}} > 0$, the
+unconstrained distress interior $\max(b_{\text{floor},k}, \min(1, \max(0, 1 - 36 L_{\text{load}} /
+(\lambda_{\text{dist}} D_k))))$. Under full
+solvency, fair loading ($L_{\text{load}} = 0$), and no distress or B2B penalty, coverage is indifferent (ties
+broken toward lower coverage); under positive loading alone, the coverage floor $b_{\text{floor},k}$ is the unique optimum (zero coverage
+when the floor is zero).}
+
+\noindent \textbf{Downstream defense service, common self-defense, and comparative negligence.} Let
+$L_{ikg}^{\text{ret}} = \frac{6}{32}(\text{mean harm}_{ikg} - \text{actual compensation}_{ikg})$ denote a
+victim cell's scaled retained loss. Given developer $i$'s uniform service quote $P_i \ge 0$, each cell chooses
+adaptation intensity $\chi_{ikg} = \max(0, (L_{ikg}^{\text{ret}} - P_i)/(L_{ikg}^{\text{ret}} + \varphi))$,
+reducing cell events by $(1 - \chi_{ikg})^2$ at real adaptation cost $\varphi \chi_{ikg}^2$ ($\varphi \in \{6,
+18, 72\}$, baseline $6$). Developer $i$ chooses $P_i$ to maximize source profit across purchase-threshold
+segments. Common victim defense reduces exposure across all cells by $e^{-v/2}$ at cost
+$\frac{1}{2}\bar{\gamma} v^2$, where synthesized curvature $\bar{\gamma}$ combines each source's efficiency
+gain $1/\gamma_m - 1/6$ ($\gamma_{\mathsf{C}} = 6$, $\gamma_{\mathsf{TA}} = 3$, baseline $\gamma_{\mathsf{O}}
+= 6$ with sensitivity $4.5, 3.0$) via $1/\bar{\gamma} = 1/6 + \rho \max_i(1/\gamma_{m_i} - 1/6) + (1 -
+\rho)\min_i(1/\gamma_{m_i} - 1/6)$ (baseline $\rho = 0.5$, harmonic mean). Without comparative negligence,
+optimal common effort uniquely solves
+\begin{equation*}
+v = \frac{\text{Burden}\cdot e^{-v/2}}{2\bar{\gamma}}.
+\tag{F.3}
+\end{equation*}
+Under comparative negligence with care standard $v_{\text{std}} > 0$, legal claim principal is multiplied by
+$\min(1, v / v_{\text{std}})$, and also by $\min(1, \chi_{ikg} / v_{\text{std}})$ when refusal to
+adopt reasonable service protection counts as negligence.
+
+\noindent \textbf{Social welfare.} Real social welfare sums weighted
+capability benefits minus all real losses and resource costs:
+\begin{equation*}
+\begin{aligned}
+&W = \theta \sum_{i=1}^2 F(X_{\text{val},i}) - \bigl(\text{ResourcePurchase} + \text{UserLoss} + \text{PublicLoss} \\
+&\quad {}+ H_{\text{harm}} + \text{AdaptCost} + \text{Loading} \\
+&\quad {}+ \text{Distress} + \frac{\bar{\gamma}}{2}v^2 + \text{ReleaseFees}\bigr),
+\end{aligned}
+\tag{F.4}
+\end{equation*}
+with baseline capability weight $\theta = 1$ (sensitivity $0.75, 0.5$). Contested rents, pure insurance
+premiums, legal compensation, B2B discounts, defense-service payments, public-safety procurement credits, and
+baseline open adoption convenience are pure transfers and cancel in equation (F.4).
+
+\subsection*{F.3 Government's Maxmin Policy Problem}
+\addcontentsline{toc}{subsection}{F.3 Government's Maxmin Policy Problem}
+
+Because discrete release subgames and finite R\&D grids can admit multiple equilibria, let $E(\mathcal{P})$
+denote the equilibrium set under policy $\mathcal{P}$. The government solves two constrained maxmin problems:
+maximize \textbf{worst-equilibrium welfare} $W_-(\mathcal{P}) = \min_{e \in E(\mathcal{P})} W(\mathcal{P}, e)$
+subject either to a physical-harm ceiling $\max_{e \in E(\mathcal{P})} H_{\text{harm}}(\mathcal{P}, e) \le
+\bar{H}$ or to an unpaid-loss ceiling $\max_{e \in E(\mathcal{P})} U_{\text{unpaid}}(\mathcal{P}, e) \le
+\bar{U}$. The three extremes need not occur on the same equilibrium path. Unconstrained optima correspond to
+the right endpoints of both frontiers. The six policy threshold levels indexed 0 through 5 are $0, 1.42562,
+1.74, 2.21182, 2.53372,$ and $2.9$, where index 0 prohibits open weights.
+
+\subsection*{F.4 Illustrative Parameter Table}
+\addcontentsline{toc}{subsection}{F.4 Illustrative Parameter Table}
+
+Table F2 lists the full model's parameters, values, and evidentiary basis under a three-category taxonomy: (1)
+\emph{Author's own data} (zero entries in the current paper, as companion empirical studies are not plugged
+into model parameters), (2) \emph{Public sources} (empirical or technical findings supporting mechanism
+direction or institutional structure), and (3) \emph{Illustrative} (numerical values chosen for mechanism
+comparison and scanned across sensitivity sweeps). All quantitative values in the full model are illustrative,
+never empirically calibrated.
+
+\tabletitle{Table F2. Full-model parameters, values, and evidentiary basis}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-4\tabcolsep\relax}
+\begin{longtable}{@{}L{0.280000\tablecontentwidth}L{0.460000\tablecontentwidth}L{0.260000\tablecontentwidth}@{}}
+\toprule
+\textbf{Parameter} &
+\textbf{Value(s)} &
+\textbf{Basis} \\
+\midrule
+\endhead
+Initial budget $\bar{B}$; expansion price $\mu_0$ &
+$6$; $5.871573$ &
+Illustrative (anchored to Section 2 base shadow price) \\
+Capability benefit $F(x) = 8x - x^2/2$; social weight $\theta$ &
+$\alpha_0 = 8, \alpha_1 = 1$; $\theta \in \{1, 0.75, 0.5\}$ &
+Illustrative (concavity direction supported by public sources: Hoffmann et al., 2022) \\
+Contested rent $M$; first-mover bonus $M_{\text{FM}}$ &
+$20$; $5$ &
+Illustrative (first-mover direction from public sources: Lieberman and Montgomery, 1988) \\
+Market quality $q_i = \max(0, X_i + 1.5 - 0.25 s_{iT})$ &
+Intercept $1.5$, penalty $\psi_T = -0.25$ &
+Illustrative (quality-share direction from public sources: Stylized Fact 2) \\
+User loss $30 e^{-s_U}$; baseline public loss $180 R e^{-s_S}$ &
+$30$; $180 R$ with $R = 0.178115$ (firm share $0.5$, sweep $1.0$) &
+Illustrative (partial public-risk sharing direction from public sources: Gan, 2026c) \\
+Five harm-class damages $D_k$ (bodily, property, IP, privacy, systemic) &
+$(54, 36, 18, 27, 45)$ &
+Illustrative \\
+Conditional legal liability tiers (Low / Med / High) &
+$(.65,.25,.10,.30,.40)$ / $(.85,.45,.20,.50,.65)$ / $(.95,.60,.35,.65,.85)$ &
+Illustrative \\
+Prior-conduct multiplier; other private costs; base censure &
+$(1.0, 0.5)$; $(9, 7, 5, 6, 8)$; $(10, 5, 6, 8, 6)$ (uniform: $7$) &
+Illustrative (censure framework from public sources: Coombs, 2007) \\
+Source identification $p_{\text{id}}$ (closed / open); linkage $\phi$ &
+$0.95$ / $0.75$; $\phi \in \{0, 0.5, 1\}$ (baseline $0$) &
+Illustrative (closed $>$ open ordering from public sources: Stylized Fact 4) \\
+Open capability gap $\Delta_{\text{gap}}$; open source efficacy $\eta$ &
+$0.5$ (sweep $1.0$); $0.75$ (sweeps $0.5, 0.25$) &
+Illustrative (gap and safeguard-removal direction from public sources: Stylized Fact 4; Qi et al., 2023) \\
+Attacker uplift $a$; open relative liability ratio $\kappa$ &
+$a \in \{1.0, 1.5, 2.0\}$; $\kappa \in \{1/3, 2/3, 1\}$ &
+Illustrative (uplift direction from public sources: Götting et al., 2025) \\
+Closed monitoring/shutdown rate $m$ (50\% harm cut) &
+$0$ (sweeps $0.3, 0.6$) &
+Illustrative (no empirical estimate of detection rate or cost) \\
+Defense curvatures $(\gamma_{\mathsf{C}}, \gamma_{\mathsf{TA}}, \gamma_{\mathsf{O}})$; weight $\rho$; vetting
+fee &
+$(6, 3, 6)$ ($\gamma_{\mathsf{O}}$ sweeps $4.5, 3.0$); $\rho = 0.5$; fee $0.25$ &
+Illustrative (targeted access existence from public sources: Stylized Fact 5) \\
+Commercial insurance ($L_{\text{load}}, \lambda_{\text{dist}}, r_B, b_B$); assets $\bar{A}_i$ &
+$(0.10, 0.20, 0.02, 0.75)$; $\bar{A}_i \in \{9, 18, 27, 36, 54, \infty\}$ &
+Illustrative (solvency/insurance basis from public sources: Shavell, 1986; Stylized Fact 5) \\
+Defense-service adaptation curvature $\varphi$; care standard $v_{\text{std}}$ &
+$\varphi \in \{6, 18, 72\}$ (baseline $6$); $v_{\text{std}} \in \{0, 0.15, 0.30, 0.675\}$ &
+Illustrative (bilateral care basis from public sources: Brown, 1973) \\
+Release fees ($\mathsf{E}, \mathsf{W}, \mathsf{P}$); open spillover; open adoption fee &
+$(0, 1.0, 1.5)$; $\exp(-0.05 N_{\text{open,eff}})$; $0.25$ &
+Illustrative (timing tradeoffs from public sources: Choi et al., 2026) \\
+Catastrophe coefficient $\beta$; incremental loss $D_{\text{cat}}$ &
+$\beta \in \{0, 0.05, 0.10\}$; $D_{\text{cat}} \in \{90, 180, 360\}$ &
+Illustrative (inspired by public sources: Bueno de Mesquita et al., 2026) \\
+Author's own empirical data inputs &
+None (0 parameters) &
+Author's own data (reserved for companion empirical studies) \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection*{F.5 Solution and Verification}
+\addcontentsline{toc}{subsection}{F.5 Solution and Verification}
+
+Each policy cell is solved in two layers (full computational details appear in Appendix H). First, for every
+pair of R\&D profiles on a finite candidate R\&D action grid, the release-stage bimatrix game is solved by
+eliminating strictly dominated actions and enumerating pure and mixed equilibria in exact integer/rational
+arithmetic at $10^{-8}$ payoff precision; on-path pure R\&D profiles are retained when neither firm can
+improve on its worst credible release-stage continuation payoff. When full mixed-R\&D support enumeration is
+infeasible on the finite grid, linear-programming correlated-equilibrium relaxations provide guaranteed
+conservative outer bounds on worst welfare and maximum harm. Second, every surviving pure R\&D equilibrium is
+tested against continuous out-of-grid unilateral deviations over capability $x \in [0, 5]$ (coarse grid step
+0.05) and total source safety $s_T \in [0, 2]$ (step 0.1, paired with seven category allocations), followed by
+local derivative-free (Nelder–Mead) refinement. Any deviation gaining at least $0.002$ profit units is added
+to both firms' R\&D grids and the policy cell is re-solved. Because a $0.002$ profit threshold does not bound
+welfare differences across slightly different finite grids, whenever two competing policies differ by less
+than $0.1$ welfare units, rankings are reported only after merging their candidate R\&D action sets and
+re-solving each policy on its feasible subset.
+
+\noindent \textbf{Verification status.} All lemmas, propositions, and theorems in Sections 2–4 and
+Appendices C to F and J were derived analytically. The full-model computations were checked in three ways that
+differ in how independent they are (Appendix H). Independent implementations recomputed the ledger of 180
+randomized profiles and the new extension accounts, matching within $2.1 \times 10^{-14}$ to $2.8 \times
+10^{-14}$, and searched for 7-dimensional continuous unilateral deviations at the eight core policy winners,
+finding a maximum profit gain of $0.000145$ (well under the $0.002$ tolerance). Selected cells were re-solved
+with the main solver. Deterministic integrity checks passed all 8,226 base-regime policy cells and 33,534
+required extended policy cells. These checks do not certify that the search over continuous strategies is
+exhaustive, and the policy cells were not re-solved by an independent solver. \textbf{None of the analytical proofs or numerical computations in
+this paper has been formally verified in Lean or another formal proof assistant.} All full-model results in
+Sections 3 to 5 and Appendix G are therefore designated as \textbf{numerical findings} rather than theorems.
+
+\subsection*{F.6 Proofs for Full-Model Analytical Results (Lemmas T2 and B5)}
+\addcontentsline{toc}{subsection}{F.6 Proofs for Full-Model Analytical Results (Lemmas T2 and B5)}
+
+\noindent \textbf{Proof of Lemma T2.} By definition of conditional probability, $P(\text{identified and
+liable}) = p_{\text{id},i} \cdot p_{\text{liab},i} = p_i$ without requiring independence. When neither factor
+enters outside the legal account, replacing $(p_{\text{id},i}, p_{\text{liab},i})$ with any pair having the
+same product leaves every private and social equation unchanged. $\square$
+
+\noindent \textbf{Proof of Lemma B5.} On the region where the solvency constraint binds ($1 - b \ge \bar{A}_i
+/ D_k$), $\text{SelfShare}(b) = \bar{A}_i / D_k$ is constant, so $(1 + L_{\text{load}})b$ is strictly
+increasing in $b$; the minimum on each B2B-indicator sub-interval therefore occurs at its left endpoint
+($b_{\text{floor},k}$ or $0.75$). On the solvent region ($1 - b < \bar{A}_i / D_k$), $\text{SelfShare}(b) = 1
+- b$ and equation (F.2) is strictly convex quadratic in $b$ (for $\lambda_{\text{dist}} > 0$) with
+unconstrained minimizer $b_0 = 1 - 36 L_{\text{load}} / (\lambda_{\text{dist}} D_k)$; when $\lambda_{\text{dist}}
+= 0$ the bill is linear there and this candidate is dropped. Checking all
+sub-interval endpoints, the solvency kink $1 - \bar{A}_i/D_k$, the B2B jump at $0.75$, and the clipped
+interior root $b_0$ exhausts all possible global minimizers. $\square$
+
+\clearpage
+\section*{Appendix G. Additional Full-Model Results and Extensions}
+\addcontentsline{toc}{section}{Appendix G. Additional Full-Model Results and Extensions}
+
+This appendix reports the full-model results behind Sections 3.5 and 4, together with the capability-related
+catastrophe extension. Numerical Findings 2 to 5 restate and extend the findings of Section 4 (Numerical
+Finding 5 also underlies Numerical Finding 1); Numerical Finding 6 supports Section 5.
+
+\subsection*{G.1 Optimal Liability Tiers}
+\addcontentsline{toc}{subsection}{G.1 Optimal Liability Tiers}
+
+Legal liability turns non-customer harm into a private cost for developers, shifting R\&D resources from
+capability toward source safety, while also changing victims' incentives to adapt. Which liability
+tier maximizes worst-equilibrium welfare depends directly on how costly it is for victims to adopt defense
+services ($\varphi$) and how heavily society weights capability gains ($\theta$).
+
+\noindent \textbf{Numerical Finding 2 (Liability-tier switching).} Restricting
+policy instruments to legal liability tiers and open-release thresholds under delivered-capability accounting
+(A), the welfare-maximizing liability tier moves weakly upward in the tested cells as defense-service adaptation
+becomes more expensive or as capability receives lower social weight (Table G1). When capability is fully weighted ($\theta
+= 1$), all nine combinations of attacker uplift $a \in \{1.0, 1.5, 2.0\}$ and open relative liability $\kappa
+\in \{1/3, 2/3, 1\}$ select \textbf{Low} liability at adaptation curvature $\varphi = 6$, \textbf{Medium}
+liability at $\varphi = 18$, and \textbf{High} liability at $\varphi = 72$. Economically, when victims can
+adapt developer defense services cheaply ($\varphi = 6$), high liability imposes excessive victim-defense
+crowding out relative to its upstream prevention gain; once victim adaptation is expensive ($\varphi = 72$),
+upstream developer prevention becomes socially superior, favoring High liability. Cutting the social weight on
+capability to half ($\theta = 0.5$) makes \textbf{High} liability optimal across all nine cells regardless of
+adaptation curvature. Furthermore, in the reported equilibrium welfare accounts (Appendix G.5), firms purchase
+\texttt{0.000} additional R\&D resources at price $5.871573$, confirming that the initial budget constraint of
+6 continues to bind in equilibrium.
+
+\tabletitle{Table G1. Welfare-maximizing liability tier across defense-service adaptation curvature $\varphi$
+and capability social weight $\theta$ (accounting A, liability and open-release threshold only)}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-6\tabcolsep\relax}
+\begin{longtable}{@{}R{0.180000\tablecontentwidth}L{0.270000\tablecontentwidth}L{0.270000\tablecontentwidth}L{0.280000\tablecontentwidth}@{}}
+\toprule
+\textbf{Adaptation curvature $\varphi$} &
+\textbf{Full capability weight ($\theta = 1$)} &
+\textbf{Three-quarter weight ($\theta = 0.75$)} &
+\textbf{Half weight ($\theta = 0.5$)} \\
+\midrule
+\endhead
+6 &
+L L L / L L L / L L L &
+H L L / L L L / L L L &
+H H H / H H H / H H H \\
+18 &
+M M M / M M M / M M M &
+H H H / H H H / H H H &
+H H H / H H H / H H H \\
+72 &
+H H H / H H H / H H H &
+H H H / H H H / H H H &
+H H H / H H H / H H H \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Each cell lists the winning liability tier (L = Low, M = Medium, H = High) across the
+nine $(a, \kappa)$ combinations ordered by $a = 1.0, 1.5, 2.0$ (separated by slashes) and within each $a$ by
+$\kappa = 1/3, 2/3, 1$.}
+
+\subsection*{G.2 Compensation, Victim Self-Defense, and Comparative Negligence}
+\addcontentsline{toc}{subsection}{G.2 Compensation, Victim Self-Defense, and Comparative Negligence}
+
+Higher compensation protects victims financially after an incident, yet by reducing a victim's retained loss
+$L_{ikg}^{\text{ret}}$, it simultaneously weakens the victim's incentive to invest in common self-defense and
+to buy developer defense services. Comparative negligence addresses this bilateral moral hazard by reducing
+legal claims whenever victims fail to take reasonable care. Following the paper's main design,
+\textbf{pre-signed quote} timing (fixing no-negligence coverage and service price quotes prior to victim
+common-effort choice) serves as the primary specification, while \textbf{ex-post quote adjustment} is examined
+solely on a fixed R\&D path to illustrate the strategic risk of omitting price-reasonableness review.
+
+\noindent \textbf{Numerical Finding 3 (Victim moral hazard under higher compensation and the role of
+comparative negligence).} Fix a representative symmetric R\&D and release path (both firms in Targeted Closed
+Access with $x = 2.916976$ and $s_T = 0.09021184$) and shift legal liability from Low to High (Table G2).
+Without penalizing refusal to purchase defense services (at care standards $0.150$ or $0.300$, which lie below
+baseline common effort), raising liability increases actual compensation received by victims by $10.283$
+units, but physical harm also rises by $9.434$ units ($0.917$ units of extra physical harm per unit
+of extra compensation). Sequential decomposition shows that most of this harm surge ($7.984$ units) comes from
+victims purchasing and adapting fewer developer defense services as retained loss shrinks, while $1.450$ units
+come from reduced common self-defense effort.
+
+Applying comparative negligence under a \textbf{pre-signed quote} directly curbs this moral hazard. At a care
+standard of $0.300$, counting refusal to adopt reasonable service protection as negligence reduces the
+physical-harm surge from $9.434$ to $6.163$ ($0.813$ per unit of extra compensation). Raising the care
+standard to $0.675$ (the no-liability effort benchmark on this path) cuts the physical-harm surge to $0.981$
+units ($0.417$ per unit of extra compensation) and eliminates common-effort crowding out entirely ($0.000$).
+
+In contrast, the \textbf{ex-post quote adjustment} rows with refusal-to-adapt negligence reveal a sharp
+contract-timing distortion when courts do not review whether a developer's price quote is reasonable. Because
+the developer re-quotes its defense service \emph{after} observing victim common effort, and because a victim
+who refuses to buy adaptation loses legal compensation under comparative negligence, the developer at standard
+$0.150$ or $0.300$ (holding victim effort at the Low-liability level) can quote prohibitive prices of $40.58$
+or $25.35$, driving victim adaptation across all ten cells to zero and collapsing actual compensation to zero.
+Anticipating this holdup, victims deliberately reduce their own common effort slightly below the legal
+standard ($0.1333$ at standard $0.150$; $0.2850$ at standard $0.300$), generating the extreme fixed-path
+ratios ($1.199$ and $0.999$) and offsetting channel decompositions ($+34.429$ vs. $-23.950$ and $-26.424$).
+These ex-post numbers are not general moral-hazard elasticities; they show specifically why conditioning
+comparative negligence on rejecting \emph{reasonable} developer safeguards requires judicial or contractual
+review of service pricing.
+
+\tabletitle{Table G2. Fixed-path compensation, physical harm, and comparative negligence (Low to High
+liability)}
+
+\begingroup
+\footnotesize
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-14\tabcolsep\relax}
+\begin{longtable}{@{}R{0.100000\tablecontentwidth}C{0.140000\tablecontentwidth}L{0.110000\tablecontentwidth}R{0.125000\tablecontentwidth}R{0.125000\tablecontentwidth}R{0.130000\tablecontentwidth}R{0.140000\tablecontentwidth}R{0.130000\tablecontentwidth}@{}}
+\toprule
+\textbf{Care standard $v_{\text{std}}$} &
+\textbf{Refusal to adapt counts as negligence} &
+\textbf{Quote timing} &
+\textbf{$\Delta$ Actual compensation} &
+\textbf{$\Delta$ Physical harm} &
+\textbf{$\Delta$ Harm / $\Delta$ Comp.} &
+\textbf{Adaptation \& quote channel} &
+\textbf{Common-effort channel} \\
+\midrule
+\endhead
+0.150 &
+No &
+Pre-signed &
+10.283 &
+9.434 &
+0.917 &
+7.984 &
+1.450 \\
+0.150 &
+No &
+Ex-post &
+10.283 &
+9.434 &
+0.917 &
+7.984 &
+1.450 \\
+0.150 &
+Yes &
+Pre-signed &
+10.177 &
+9.317 &
+0.915 &
+7.874 &
+1.443 \\
+0.150 &
+Yes &
+Ex-post$^\dagger$ &
+8.740 &
+10.479 &
+1.199 &
+34.429 &
+$-23.950$ \\
+0.300 &
+No &
+Pre-signed &
+10.283 &
+9.434 &
+0.917 &
+7.984 &
+1.450 \\
+0.300 &
+No &
+Ex-post &
+10.283 &
+9.434 &
+0.917 &
+7.984 &
+1.450 \\
+0.300 &
+Yes &
+Pre-signed &
+7.579 &
+6.163 &
+0.813 &
+4.959 &
+1.203 \\
+0.300 &
+Yes &
+Ex-post$^\dagger$ &
+8.012 &
+8.005 &
+0.999 &
+34.429 &
+$-26.424$ \\
+0.675 &
+No &
+Pre-signed &
+9.061 &
+7.686 &
+0.848 &
+7.686 &
+0.000 \\
+0.675 &
+No &
+Ex-post &
+9.061 &
+7.686 &
+0.848 &
+7.686 &
+0.000 \\
+0.675 &
+Yes &
+Pre-signed &
+2.353 &
+0.981 &
+0.417 &
+0.981 &
+0.000 \\
+0.675 &
+Yes &
+Ex-post &
+2.353 &
+0.981 &
+0.417 &
+0.981 &
+0.000 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Fixed R\&D and release path: both firms in Targeted Closed Access with $x = 2.916976,
+s_T = 0.09021184$. Channel decomposition holds Low-liability common effort fixed while re-solving
+High-liability adaptation and quotes, then allows common effort to adjust. $^\dagger$ Extreme ex-post
+counterfactual without quote-reasonableness review: at fixed Low-liability effort, developers quote $40.58$
+($v_{\text{std}}=0.150$) and $25.35$ ($v_{\text{std}}=0.300$), driving adaptation and compensation to zero;
+endogenous victim effort drops to $0.1333$ and $0.2850$.}
+
+\subsection*{G.3 Voluntary Commercial Insurance and Limited Solvency}
+\addcontentsline{toc}{subsection}{G.3 Voluntary Commercial Insurance and Limited Solvency}
+
+When legal liability rules govern whether victims have a valid claim, commercial insurance alters victim
+recovery only if developers would otherwise default on judgments. Under the baseline contract
+($L_{\text{load}} = 0.10, \lambda_{\text{dist}} = 0.20, r_B = 0.02, b_B = 0.75$), fully solvent developers
+($\bar{A} \ge 54$) voluntarily insure 75\% of bodily injury, property, privacy, and systemic claims (and 0\%
+of low-severity IP claims): below 75\% coverage, enterprise buyers demand a contract discount ($r_B$), and
+out-of-pocket payments carry financial-distress costs. Once per-incident
+executable assets fall below $50.416$ (the exact single-claim indifference point for bodily injury $D_1 =
+54$), a risk-neutral developer prefers dropping voluntary coverage to zero and defaulting on excess judgments
+rather than paying actuarially loaded premiums; once $\bar{A} \le 18$, it buys no voluntary coverage in any
+of the five categories.
+
+\noindent \textbf{Numerical Finding 4 (Insurance floors cut unpaid third-party losses only when developers are
+judgment-proof).} Fixing Medium liability, open-release threshold 3 ($2.21182$), and $\kappa = 1$, Table G3
+compares a mandatory 75\% coverage floor against voluntary commercial insurance across six per-incident
+executable asset tiers ($\bar{A} \in \{9, 18, 27, 36, 54, \infty\}$) under both accounting bases. When firms
+can cover the largest single claim ($\bar{A} \ge 54$, where $\bar{A} = 54$ and $\bar{A} = \infty$ represent
+the exact same game), imposing a 75\% floor leaves unpaid non-customer losses essentially unchanged ($-0.001$
+to $+0.031$). By contrast, when developers are judgment-proof ($\bar{A} \in \{9, 18, 27, 36\}$), the 75\%
+coverage floor reduces unpaid non-customer losses by $1.979$ to $3.567$ units across all three attacker-uplift
+values under delivered-capability accounting (A), and reduces physical harm as well at $\bar{A} \in \{18, 27,
+36\}$ ($-0.811$ to $-2.177$). Under R\&D-capability accounting (B), the same reductions appear at $a = 1.5$
+and $2.0$, whereas at $a = 1.0$ and $\bar{A} \in \{9, 18, 27\}$ the 75\% floor induces firms to shift into
+open weights, raising physical harm ($+2.680$ to $+4.411$) and unpaid losses ($+0.102$ to $+1.109$) before
+reducing unpaid losses ($-0.840$) at $\bar{A} = 36$. In short, under accounting A minimum insurance
+coverage protects victims only when firms lack the executable assets to satisfy claims on their own, and under
+accounting B with low attacker uplift it can backfire by pushing firms into open weights.
+
+\tabletitle{Table G3. Effect of a 75\% insurance coverage floor relative to voluntary insurance across
+executable asset tiers (Medium liability, threshold 3, $\kappa = 1$)}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-10\tabcolsep\relax}
+\begin{longtable}{@{}R{0.140000\tablecontentwidth}R{0.190000\tablecontentwidth}R{0.160000\tablecontentwidth}R{0.170000\tablecontentwidth}R{0.160000\tablecontentwidth}R{0.180000\tablecontentwidth}@{}}
+\toprule
+\textbf{Attacker uplift $a$} &
+\textbf{Executable assets $\bar{A}$} &
+\textbf{A: $\Delta$ Harm ceiling} &
+\textbf{A: $\Delta$ Unpaid ceiling} &
+\textbf{B: $\Delta$ Harm ceiling} &
+\textbf{B: $\Delta$ Unpaid ceiling} \\
+\midrule
+\endhead
+1.0 &
+9.0 &
+$+0.446$ &
+$-3.566$ &
+$+4.411$ &
+$+0.102$ \\
+1.0 &
+18.0 &
+$-0.815$ &
+$-3.213$ &
+$+3.775$ &
+$+0.682$ \\
+1.0 &
+27.0 &
+$-1.910$ &
+$-2.785$ &
+$+2.680$ &
+$+1.109$ \\
+1.0 &
+36.0 &
+$-2.177$ &
+$-1.983$ &
+$+0.168$ &
+$-0.840$ \\
+1.0 &
+54.0 &
+$+0.000$ &
+$-0.001$ &
+$+0.000$ &
+$+0.000$ \\
+1.0 &
+$\infty$ &
+$+0.000$ &
+$-0.001$ &
+$+0.000$ &
+$+0.000$ \\
+1.5 &
+9.0 &
+$+0.444$ &
+$-3.567$ &
+$+0.444$ &
+$-3.567$ \\
+1.5 &
+18.0 &
+$-0.811$ &
+$-3.209$ &
+$-0.811$ &
+$-3.209$ \\
+1.5 &
+27.0 &
+$-1.906$ &
+$-2.781$ &
+$-1.906$ &
+$-2.781$ \\
+1.5 &
+36.0 &
+$-2.173$ &
+$-1.979$ &
+$-2.173$ &
+$-1.979$ \\
+1.5 &
+54.0 &
+$+0.015$ &
+$+0.031$ &
+$+0.015$ &
+$+0.031$ \\
+1.5 &
+$\infty$ &
+$+0.015$ &
+$+0.031$ &
+$+0.015$ &
+$+0.031$ \\
+2.0 &
+9.0 &
+$+0.444$ &
+$-3.567$ &
+$+0.444$ &
+$-3.567$ \\
+2.0 &
+18.0 &
+$-0.811$ &
+$-3.209$ &
+$-0.811$ &
+$-3.209$ \\
+2.0 &
+27.0 &
+$-1.906$ &
+$-2.781$ &
+$-1.906$ &
+$-2.781$ \\
+2.0 &
+36.0 &
+$-2.173$ &
+$-1.979$ &
+$-2.173$ &
+$-1.979$ \\
+2.0 &
+54.0 &
+$+0.015$ &
+$+0.031$ &
+$+0.015$ &
+$+0.031$ \\
+2.0 &
+$\infty$ &
+$+0.015$ &
+$+0.031$ &
+$+0.015$ &
+$+0.031$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Entries report 75\% coverage floor minus voluntary commercial insurance on guaranteed
+harm and unpaid-loss ceilings. Since maximum single-incident harm is 54, $\bar{A} = 54$ and $\bar{A} = \infty$
+share identical solutions within each accounting basis. In a parallel no-insurance benchmark solved after
+merging R\&D candidate grids between A and B, at $a = 1.5, 2.0$ and $\bar{A} = \infty$ both bases yield a
+guaranteed welfare lower bound of $-10.432632$ and worst observed equilibrium welfare of $-10.214260$ (though
+payoffs upon deviating to open weights remain distinct across A and B).}
+
+\subsection*{G.4 Open-Release Thresholds and the Accounting Basis}
+\addcontentsline{toc}{subsection}{G.4 Open-Release Thresholds and the Accounting Basis}
+
+Open-weight release lowers both source identification probability ($0.75$ vs.\ $0.95$) and, when $\kappa < 1$,
+conditional developer liability, which weakens the legal incentive to invest in source safety (Lemma T2).
+Whether open-release thresholds matter for equilibrium play depends on how capability returns are accounted
+for. Table G4 reports unconstrained worst-equilibrium welfare across all nine $(a, \kappa)$ cells when the
+government selects liability tiers and open-release thresholds (columns 3 and 5) and when universal capability
+caps are added (columns 4 and 6).
+
+Under primary accounting A, where open weights suffer a $0.5$ delivery-capability loss, pure open release is
+privately unattractive across the baseline parameter space: in eight of nine cells, all six open-release
+thresholds (from full ban 0 to unconstrained 5) tie identically at Low liability ($W_- = -8.599$), so the
+open-release threshold has no effect on equilibrium play. In the remaining cell ($a = 1.0, \kappa = 1.0$), Low4
+and Low5 achieve $-8.52126$ when warm-started from an archive grid versus $-8.59907$ when cold-started from a
+common base grid (both passing the $0.002$ deviation check), so the threshold ranking in that cell depends on
+the finite candidate grid rather than a robust economic edge. The benchmark of $-8.599$ used in Section 3.5 is
+therefore the same whether open weights are banned or unrestricted. Under parallel accounting B, where
+capability returns accrue to internal R\&D capability despite the $0.5$ open delivery gap, open-release
+thresholds and $\kappa$ separate policies (column 5). Whether pure open weights win in equilibrium thus depends
+on the balance between open release's delivery-capability loss and open-ecosystem benefits that the baseline
+does not include. That question, together with targeted closed access, dual-track release, and the split of
+liability between developers and downstream deployers, is left for a separate paper.
+
+\tabletitle{Table G4. Unconstrained policy optima: open-release thresholds versus adding universal capability
+caps ($\varphi = 6, \theta = 1$, no catastrophe)}
+
+\begingroup
+\footnotesize
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-10\tabcolsep\relax}
+\begin{longtable}{@{}R{0.060000\tablecontentwidth}R{0.070000\tablecontentwidth}L{0.210000\tablecontentwidth}L{0.210000\tablecontentwidth}L{0.225000\tablecontentwidth}L{0.225000\tablecontentwidth}@{}}
+\toprule
+\textbf{$a$} &
+\textbf{$\kappa$} &
+\textbf{A: Open-release threshold only} &
+\textbf{A: Adding universal cap} &
+\textbf{B: Open-release threshold only} &
+\textbf{B: Adding universal cap} \\
+\midrule
+\endhead
+1.0 &
+1/3 &
+L0–L5 ($-8.599$) &
+UC-L2 ($-4.884$) &
+L2 ($-4.175$) &
+UC-L1 ($-3.949$) \\
+1.0 &
+2/3 &
+L0–L5 ($-8.599$) &
+UC-L2 ($-4.884$) &
+M1 ($-6.061$) &
+UC-L1 ($-4.932$) \\
+1.0 &
+1.0 &
+L4, L5 ($-8.521$)$^\dagger$ &
+UC-L2 ($-4.884$) &
+L0–L3 ($-8.599$) &
+UC-L1 ($-5.966$) \\
+1.5 &
+1/3 &
+L0–L5 ($-8.599$) &
+UC-L2 ($-4.884$) &
+L2 ($-5.800$) &
+UC-L1 ($-5.608$) \\
+1.5 &
+2/3 &
+L0–L5 ($-8.599$) &
+UC-L2 ($-4.884$) &
+M2 ($-8.382$) &
+UC-L1 ($-6.709$) \\
+1.5 &
+1.0 &
+L0–L5 ($-8.599$) &
+UC-L2 ($-4.884$) &
+L0–L5 ($-8.599$) &
+UC-L4 ($-6.200$) \\
+2.0 &
+1/3 &
+L0–L5 ($-8.599$) &
+UC-L2 ($-4.884$) &
+M1 ($-7.793$) &
+UC-L1 ($-7.204$) \\
+2.0 &
+2/3 &
+L0–L5 ($-8.599$) &
+UC-L2 ($-4.884$) &
+L0–L2 ($-8.599$) &
+UC-L1 ($-8.421$) \\
+2.0 &
+1.0 &
+L0–L5 ($-8.599$) &
+UC-L2 ($-4.884$) &
+L0–L5 ($-8.599$) &
+UC-L3 ($-5.798$) \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Tie tolerance $10^{-6}$. $^\dagger$ Warm-start archive grid gives $-8.52126$ while
+cold-start common base grid gives $-8.59907$, both passing $0.002$ pure-deviation checks.}
+
+\subsection*{G.5 Government Policy Comparison Including Speed Controls}
+\addcontentsline{toc}{subsection}{G.5 Government Policy Comparison Including Speed Controls}
+
+In the base model, an industry-wide safety floor applied equally to all competitors resolves the
+capability-race prisoner's dilemma (Proposition 4). In the full model, \textbf{speed controls} belong to that same policy
+family: they constrain all competitors symmetrically rather than restricting open weights alone. They take three
+forms: a \textbf{universal capability cap}, a \textbf{compute cap} (limiting capability R\&D including purchased
+resources), and a \textbf{capability trigger with safety floor} (requiring public safety $s_S$ to meet a floor
+$\underline{s}_S$ whenever deliverable capability exceeds $\bar{X}_{\text{trig}}$).
+
+\noindent \textbf{Numerical Finding 5, detailed statement (Speed controls raise worst-equilibrium
+welfare).} Adding speed controls to the government's policy set
+of liability tiers and open-release thresholds strictly raises worst-equilibrium welfare across all nine $(a,
+\kappa)$ combinations under primary accounting A at full capability weight ($\theta = 1$). Without
+capability-related catastrophe, adding universal capability caps alone lifts worst-equilibrium welfare from
+$-8.599$ ($-8.521$ in the grid-dependent cell of Appendix G.4) to $-4.884$ (Table G4, column 4), and across the matched speed-control comparison set
+raises welfare by $+3.684$ to $+3.762$ without catastrophe and $+4.113$ with catastrophe (Table G5).
+
+This gain rests on two distinct economic channels. In the baseline specification, developers bear only half of
+expected public loss ($90 R e^{-s_S}$); switching to full private internalization of public loss cuts the
+speed-control welfare gain sharply, from $+3.684$–$+3.762$ to $+0.388$ without catastrophe and from
+$+4.113$ to $+1.137$–$+1.163$ with catastrophe, but the gain remains strictly positive in every cell
+(Table G5). The remaining gain after full public-loss internalization does not measure the race alone. Two firms still
+race over a fixed contested rent ($M = 20$), and part of third-party harm remains unpaid under every liability
+tier. To separate the two channels, we take a representative cell ($a = 2$, $\kappa = 1$, no catastrophe, Low
+liability, full public-loss burden) and the two policies whose comparison gives the gain of $0.388$ there: the
+best policy without speed controls and the winning speed control, a universal capability cap of $2.211815$
+(index 3). Two interventions are switched on separately. The first removes the share race: the quality that
+divides market shares is fixed at a common constant, while the rent of 20, release-timing incentives, and
+capability benefits stay as they are. The second makes each firm pay, per unit, for the physical harm from its
+source that victims are not compensated for, into an outside account, so that welfare does not count the
+transfer; victims' contracts, compensation rules, and defense incentives are unchanged, and service quotes are
+re-solved. In each case firm behavior is re-solved on the union of the two policies' R\&D actions, extended by
+any profitable deviations found until the menu is stable.
+
+With both channels present, worst observed welfare is $-4.787945$ under the base policy and $-4.399582$ under
+the cap, a gain of $0.388363$, and equilibrium capability falls from $2.473702$ to the cap. Removing the share
+race leaves welfare at $-4.548415$ under both policies, charging the unpaid harm leaves it at $-4.013875$, and
+doing both leaves it at $-4.044995$. In each of these three cases equilibrium capability ($2.037254$,
+$1.948102$, and $1.524526$) is already below the cap, so the cap does not bind and the gain is zero. Measured
+from the case with both channels removed, each channel alone yields no gain and their interaction yields all of
+the $0.388$; removing the channels one at a time assigns almost the whole difference to whichever is removed
+first. The full model therefore assigns no unique share of the residual gain to the race: in this comparison the
+cap raises welfare only when firms both race and leave part of the harm unpaid. When the race is present and the
+unpaid harm is charged, the finite menus are not exhausted, and the two policies' welfare is bounded within
+$10^{-8}$ of the value reported. These counterfactuals hold the two compared policies fixed; they do not
+measure the share of each channel under every possible government menu.
+
+\tabletitle{Table G5. Worst-equilibrium welfare gain from speed controls under half versus full private
+internalization of public loss (accounting A, $\theta = 1$)}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-10\tabcolsep\relax}
+\begin{longtable}{@{}R{0.060000\tablecontentwidth}R{0.070000\tablecontentwidth}R{0.210000\tablecontentwidth}R{0.200000\tablecontentwidth}R{0.225000\tablecontentwidth}R{0.235000\tablecontentwidth}@{}}
+\toprule
+\textbf{$a$} &
+\textbf{$\kappa$} &
+\textbf{No catastrophe: half burden} &
+\textbf{No catastrophe: full burden} &
+\textbf{Catastrophe on: half burden} &
+\textbf{Catastrophe on: full burden} \\
+\midrule
+\endhead
+1.0 &
+1/3 &
+$+3.762$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+1.0 &
+2/3 &
+$+3.762$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+1.0 &
+1.0 &
+$+3.684$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+1.5 &
+1/3 &
+$+3.762$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+1.5 &
+2/3 &
+$+3.762$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+1.5 &
+1.0 &
+$+3.762$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+2.0 &
+1/3 &
+$+3.762$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+2.0 &
+2/3 &
+$+3.762$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+2.0 &
+1.0 &
+$+3.762$ &
+$+0.388$ &
+$+4.113$ &
+$+1.137$ to $+1.163$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Gain equals matched speed-control policy set minus liability-and-open-threshold
+policy set. The matched speed-control set pairs all liability tiers and six open thresholds with same-index
+universal capability caps, plus (when open weights are banned) trigger 0 with safety floors $1.25, 1.75, 2.25$
+and delivery caps $1.2, 1.42562, 1.74$. Catastrophe on uses $\beta = 0.05, D_{\text{cat}} = 180$. Ranges under
+full burden with catastrophe reflect conservative outer bounds when finite grids are unexhausted (e.g., at
+$a=2, \kappa=1$, guaranteed values $-6.978$ vs. $-8.141$ give $+1.163$, while the no-speed-control realized
+equilibrium gives $+1.137$).}
+
+Table G6 decomposes the welfare improvement at $a = 2.0, \kappa = 1.0$ without catastrophe when moving from an
+open-release ban (\texttt{OT-L0}, $W_- = -8.599$) to a universal capability cap (\texttt{UC-L2}, $W_- =
+-4.884$, net gain $+3.715$). Capping capability reduces capability benefits by $13.293$ units, yet frees
+budget inside $\bar{B} = 6$ to cut public loss by $7.594$, non-customer physical harm by $4.022$, user loss by
+$3.977$, release fees by $0.500$, adaptation cost by $0.428$, common defense cost by $0.384$, insurance
+loading by $0.093$, and financial distress by $0.011$, while extra resource purchase stays \texttt{0.000} under
+both policies.
+
+\tabletitle{Table G6. Welfare decomposition: open-release threshold versus universal capability cap
+(accounting A, $\theta = 1, a = 2.0, \kappa = 1.0$, no catastrophe)}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-6\tabcolsep\relax}
+\begin{longtable}{@{}L{0.400000\tablecontentwidth}R{0.200000\tablecontentwidth}R{0.200000\tablecontentwidth}R{0.200000\tablecontentwidth}@{}}
+\toprule
+\textbf{Welfare component (losses \& costs as positive magnitudes)} &
+\textbf{Open threshold Low0 (\texttt{OT-L0})} &
+\textbf{Universal cap Low2 (\texttt{UC-L2})} &
+\textbf{Difference (\texttt{UC-L2} $-$ \texttt{OT-L0})} \\
+\midrule
+\endhead
+\textbf{Social welfare} &
+\textbf{$-8.599$} &
+\textbf{$-4.884$} &
+\textbf{$+3.715$} \\
+Capability benefit &
+$38.105$ &
+$24.812$ &
+$-13.293$ \\
+Resource expansion cost &
+$0.000$ &
+$0.000$ &
+$+0.000$ \\
+User loss &
+$10.164$ &
+$6.187$ &
+$-3.977$ \\
+Public loss &
+$19.408$ &
+$11.814$ &
+$-7.594$ \\
+Non-customer physical harm &
+$14.223$ &
+$10.201$ &
+$-4.022$ \\
+Victim adaptation cost &
+$1.582$ &
+$1.154$ &
+$-0.428$ \\
+Insurance loading cost &
+$0.266$ &
+$0.173$ &
+$-0.093$ \\
+Financial distress cost &
+$0.035$ &
+$0.024$ &
+$-0.011$ \\
+Common self-defense cost &
+$0.526$ &
+$0.142$ &
+$-0.384$ \\
+Release fees &
+$0.500$ &
+$0.000$ &
+$-0.500$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+Comparing across the three speed-control tools (Table G7) requires care about discrete tested levels and
+binding definitions:
+\par\noindent\hangindent=1.25em\hangafter=1 1. \textbf{No general optimality of safety floors without
+catastrophe.} Across the tested main policy set without catastrophe, capability triggers 0, 1, and 2 paired
+with safety floor $1.75$ reach $-4.837$ under A, only $0.047$ above universal capability cap Low2 ($-4.884$).
+On a merged 57-action grid comparing those two specific policies at $a = 2, \kappa = 1$, the difference is
+$0.046801$ ($-4.836816$ vs. $-4.883617$). Triggers 0, 1, and 2 tie solely because all three lie below the
+firms' equilibrium capability ($2.489$), making the same $1.75$ public safety floor bind in all three cells.
+Moreover, once firms bear full public loss without catastrophe, voluntary public safety already clears the
+$1.25$ and $1.75$ floors so safety floors stop binding, and the universal capability cap delivers the top
+guaranteed welfare.\par
+\par\noindent\hangindent=1.25em\hangafter=1 2. \textbf{With capability-related catastrophe ($\beta = 0.05,
+D_{\text{cat}} = 180$), direct caps outperform the tested safety floors.} Under A, both compute cap 1 and
+universal capability cap 1 (both at $1.42562$ under Low liability) achieve $-7.513$. They tie because
+prohibiting open weights with zero compute evasion makes deliverable capability identical to capability R\&D,
+so both instruments impose the exact same constraint. On that catastrophe equilibrium path, firms
+spontaneously raise public safety to $1.999$, above the main policy set's highest tested safety floor of
+$1.75$ (though sensitivity checks adding floor $2.25$ in the no-open policy set still do not beat direct
+caps). Allowing 25\% of capability R\&D to evade compute monitoring leaves no-catastrophe welfare unchanged
+($-4.837$ at $a=\kappa=1$) and removes compute cap 1 from the catastrophe tie, leaving universal capability
+cap 1 alone at $-7.513$.\par
+\par\noindent\hangindent=1.25em\hangafter=1 3. \textbf{Sensitivity to higher social capability value.} Scaling
+social capability benefits upward by a multiplier while holding firm play fixed shows that under A without
+catastrophe, universal capability cap $1.74$ alone breaks even against no speed controls at a capability
+social-value multiplier of roughly $1.28$, safety floor $1.75$ alone breaks even near $1.84$, and the full
+speed-control policy set yields to no speed controls across all nine cells at a multiplier of $2.44$. These
+break-even points are computed on the equilibria found in the main run, holding firms' play fixed: $1.28$ and
+$1.84$ compare the two named policies' equilibrium paths, and $2.44$ is the first value on a 0.01 grid at which
+the worst observed equilibrium, re-selected for each multiplier, favors no speed controls. They are not exact
+break points of the continuous game.\par
+
+\tabletitle{Table G7. Joint comparison of speed-control tools across $(a, \kappa)$ (tested discrete policy
+set, $\varphi = 6, \theta = 1$, zero evasion)}
+
+\begingroup
+\footnotesize
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-10\tabcolsep\relax}
+\begin{longtable}{@{}R{0.055000\tablecontentwidth}R{0.065000\tablecontentwidth}L{0.220000\tablecontentwidth}L{0.220000\tablecontentwidth}L{0.220000\tablecontentwidth}L{0.220000\tablecontentwidth}@{}}
+\toprule
+\textbf{$a$} &
+\textbf{$\kappa$} &
+\textbf{A: No catastrophe} &
+\textbf{A: Catastrophe on} &
+\textbf{B: No catastrophe} &
+\textbf{B: Catastrophe on} \\
+\midrule
+\endhead
+1.0 &
+1/3 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 0,1 / Flr 1.75 ($-3.429$) &
+L; Comp 2 ($-6.156$) \\
+1.0 &
+2/3 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 0,1 / Flr 1.75 ($-4.487$) &
+L; Comp 1 ($-7.033$) \\
+1.0 &
+1.0 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 0,1,2 / Flr 1.75 ($-4.804$) &
+L; Comp 1, UC 1 ($-7.513$) \\
+1.5 &
+1/3 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 0,1,2 / Flr 1.75 ($-4.788$) &
+L; Comp 1, UC 1 ($-7.513$) \\
+1.5 &
+2/3 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) \\
+1.5 &
+1.0 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) \\
+2.0 &
+1/3 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) \\
+2.0 &
+2/3 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) \\
+2.0 &
+1.0 &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) &
+L; Trig 0,1,2 / Flr 1.75 ($-4.837$) &
+L; Comp 1, UC 1 ($-7.513$) \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Abbreviations: \texttt{L} = Low liability; \texttt{Trig} = capability trigger index
+(\texttt{0}–\texttt{5} corresponding to $0,\allowbreak 1.42562,\allowbreak 1.74,\allowbreak
+2.21182,\allowbreak 2.53372,\allowbreak 2.9$); \texttt{Flr} = public safety floor (main policy set tests
+$0.75, 1.25, 1.75$); \texttt{Comp} = compute cap index; \texttt{UC} = universal capability cap index.
+Catastrophe on sets $\beta = 0.05, D_{\text{cat}} = 180$. Tool ties reflect the tested discrete levels and do
+not imply general tool equivalence.}
+
+\subsection*{G.6 Capability-Related Catastrophe}
+\addcontentsline{toc}{subsection}{G.6 Capability-Related Catastrophe}
+
+Drawing conceptually on Bueno de Mesquita, Dziuda, and Polborn's (2026) linkage between capability
+development, caution, and catastrophic risk, we add an illustrative capability-dependent catastrophe term
+using the probability mass left untouched by baseline public risk $R$:
+\begin{equation*}
+\text{PublicLoss}_i^{\text{total}} = 180 R e^{-s_{iS}} + D_{\text{cat}} (1 - R)\left(1 - e^{-\beta X_i}\right) e^{-s_{iS}},
+\tag{G.1}
+\end{equation*}
+where $X_i$ is deliverable capability, $\beta \in \{0, 0.05, 0.10\}$ is the capability-catastrophe slope, and
+$D_{\text{cat}} \in \{90, 180, 360\}$ is incremental catastrophic loss. The combined probability never exceeds
+1, society bears the full expected loss while developers bear half in the baseline, and setting $\beta = 0$
+reproduces the baseline ledger identically across all 398,574 checked fields.
+
+\noindent \textbf{Numerical Finding 6 (Catastrophic risk steepens welfare losses and amplifies the trade-off
+between capability and safety).} Without speed controls (liability and open-release thresholds only, under A,
+$\theta = 1$, $a = \kappa = 1$), raising $\beta$ from $0$ to $0.10$ and $D_{\text{cat}}$ from $90$ to $360$
+steadily depresses worst-equilibrium welfare from $-8.521$ (the warm-start value in the grid-dependent cell
+of Appendix G.4) down to $-16.415$ (Table G8). Comparing
+representative speed-control equilibria at $a = \kappa = 1$ (Table G9) shows how the catastrophe channel
+shifts optimal restraint: without catastrophe, \texttt{Trig 0 / Flr 1.75 / Low0} yields $W_- = -4.837$ with
+high capability benefit ($33.625$) and public loss ($11.143$); once $\beta = 0.05, D_{\text{cat}} = 180$
+activates, \texttt{Comp 1 / Low0} sacrifices capability benefit ($20.778$) to hold public loss near $11.448$,
+cutting user loss ($5.930$) and non-customer physical harm ($9.527$) for $W_- = -7.513$.
+
+\tabletitle{Table G8. Worst-equilibrium welfare across nine capability-catastrophe parameterizations
+(accounting A, $\theta = 1, a = \kappa = 1$, no speed controls)}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-6\tabcolsep\relax}
+\begin{longtable}{@{}R{0.280000\tablecontentwidth}R{0.240000\tablecontentwidth}R{0.240000\tablecontentwidth}R{0.240000\tablecontentwidth}@{}}
+\toprule
+\textbf{Capability-catastrophe coefficient $\beta$} &
+\textbf{$D_{\text{cat}} = 90$} &
+\textbf{$D_{\text{cat}} = 180$} &
+\textbf{$D_{\text{cat}} = 360$} \\
+\midrule
+\endhead
+0.00 &
+$-8.521$ &
+$-8.521$ &
+$-8.521$ \\
+0.05 &
+$-10.313$ &
+$-11.626$ &
+$-13.671$ \\
+0.10 &
+$-11.568$ &
+$-13.440$ &
+$-16.415$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tabletitle{Table G9. Representative worst-equilibrium accounts without and with capability-related
+catastrophe (accounting A, $\theta = 1, a = \kappa = 1$)}
+
+\begingroup
+\footnotesize
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-14\tabcolsep\relax}
+\begin{longtable}{@{}L{0.130000\tablecontentwidth}L{0.190000\tablecontentwidth}R{0.113000\tablecontentwidth}R{0.113000\tablecontentwidth}R{0.112000\tablecontentwidth}R{0.108000\tablecontentwidth}R{0.108000\tablecontentwidth}R{0.126000\tablecontentwidth}@{}}
+\toprule
+\textbf{Catastrophe environment} &
+\textbf{Representative policy} &
+\textbf{Guaranteed $W_-$} &
+\textbf{Realized $W_-$} &
+\textbf{Capability benefit} &
+\textbf{User loss} &
+\textbf{Public loss} &
+\textbf{Non-customer harm} \\
+\midrule
+\endhead
+Off ($\beta = 0$) &
+Trig 0 / Flr 1.75 · Low0 &
+$-4.837$ &
+$-4.837$ &
+$33.625$ &
+$11.147$ &
+$11.143$ &
+$13.435$ \\
+On ($\beta = 0.05, D_{\text{cat}} = 180$) &
+Comp 1 (0 evasion) · Low0 &
+$-7.513$ &
+$-7.513$ &
+$20.778$ &
+$5.930$ &
+$11.448$ &
+$9.527$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\clearpage
+\section*{Appendix H. Solution Methods and Verification Checks}
+\addcontentsline{toc}{section}{Appendix H. Solution Methods and Verification Checks}
+
+\noindent \textbf{Base model (Sections 2 and 3, Appendix C).} Single-firm short-run equilibria are solved via
+the strictly monotone scalar budget equation using KKT truncation; long-run solutions equate resource demand
+to $\bar{B} + (\mu - \mu_0)/\xi$; symmetric duopoly solves $\Lambda Q(\Lambda) = M/4$; asymmetric and $n$-firm
+contests solve the monotone share-clearing equation of Theorem T1 via bisection. Verification checks confirm:
+(i) symmetric duopoly equilibria match across share-function clearing, $\Lambda Q(\Lambda) = M/4$, and direct
+numerical profit maximization; (ii) every table equilibrium passes direct best-response optimization; (iii)
+first-order analytical derivatives (equations (C.3), (6), (C.4), (E.2), and $n$-firm formulas) match central
+finite differences; (iv) randomized multi-start best-response iteration converges to the share-function
+equilibrium; and (v) Proposition 4 enforcement thresholds implement $y^W$ at 100\% of threshold and fail at
+98\%. For the share-leakage numerical extension (Appendix C.5) ($M = 60$), equilibria are located by grid
+search over composed best-response maps with fixed-point residual below $10^{-7}$.
+
+\noindent \textbf{Full model (Appendices F and G).} Each policy cell initializes a finite candidate R\&D grid
+spanning capability, total source safety, and category-specific allocations optimized under
+commercial-insurance costs. Every pair of R\&D profiles defines a finite two-player release game solved by
+iterated elimination of strictly dominated actions followed by exact rational-arithmetic support enumeration
+(payoffs quantized to $10^{-8}$). Surviving pure R\&D profiles must satisfy bilateral no-deviation constraints
+against worst credible release-stage continuation payoffs. Continuous deviation checks sweep capability $x \in
+[0, 5]$ (step $0.05$) and total source safety $s_T \in [0, 2]$ (step $0.10$, seven category allocations),
+refine top candidates (including three-start Nelder–Mead search on worst continuation profit when multiple or
+mixed release equilibria exist), and augment both firms' candidate grids whenever any deviation gains at least
+$0.002$ profit units. Where mixed-R\&D support enumeration exceeds the finite-enumeration limit, dual
+linear-programming correlated-equilibrium relaxations establish certified conservative lower bounds on worst
+welfare and upper bounds on maximum harm. Policies differing by less than $0.1$ welfare units are ranked only
+after merging candidate R\&D grids and re-solving each policy on its feasible actions.
+
+\noindent \textbf{Verification checks.} The checks differ in how independent they are. \emph{Independent
+implementations} verified (i) ledger payoffs and welfare identities across 180 randomized profiles and all newly
+added extension accounts to within $2.13 \times 10^{-14}$ to $2.84 \times 10^{-14}$; (ii) comparative-negligence
+upper-bound pruning over 680 test cases with zero violations; and (iii) 7-dimensional continuous deviation
+searches at the eight core policy winners, with a maximum unilateral gain of $0.000145 < 0.002$.
+\emph{Internal consistency checks} within the main code confirmed (iv) zero-catastrophe ($\beta = 0$) exact
+equality across 398,574 ledger fields and (v) agreement of the fast and scalar implementations of pre-signed
+comparative negligence to $2.71 \times 10^{-7}$ (and $3.29 \times 10^{-7}$ across fixed-path checks).
+\emph{Re-solves with the main solver} covered (vi) a complete re-audit of 4,113 archived baseline cells (12,619
+pure R\&D paths), augmenting all 269 cells with out-of-grid gains $\ge 0.002$, and a separate review of 10 paths
+in 7 key cells. \emph{Integrity checks} (vii) passed all 8,226 base-regime policy cells and all 33,534 required
+extended policy cells (with the 324 ex-post refusal-to-adapt cells separated per the pre-signed main design).
+None of these checks certifies that the search over continuous strategies is exhaustive, and the policy cells
+were not re-solved by an independent solver.
+
+\section*{Appendix I. Replication Scope}
+\addcontentsline{toc}{section}{Appendix I. Replication Scope}
+
+All numerical tables, figures, and analytical checks are generated deterministically using standard Python
+scientific libraries with fixed random seeds for candidate-grid initialization and exact rational arithmetic
+for finite release-subgame enumeration. Because all numerical parameters in Table F2 are illustrative values
+rather than proprietary empirical datasets, replication requires only the computational scripts and parameter
+definitions; companion empirical studies measuring public blame and corporate disclosure remain separate
+projects. The code will be posted at \url{https://github.com/lzh260720-sys/ai-safety-competition-externality}. None of the
+proofs or numerical computations has been formally verified in a proof assistant.
+
+\clearpage
+\section*{Appendix J. Further Extensions}
+\addcontentsline{toc}{section}{Appendix J. Further Extensions}
+
+This appendix collects five extensions that the core result does not use: the allocation of prevention across harm categories (J.1), policy frontiers under ceilings on non-customer harm or unpaid loss (J.2), safety statements and verification (J.3), feedback between public attention and protection (J.4), and resource gaps between countries (J.5).
+
+\subsection*{J.1 Which Non-Customer Harm Categories Are Neglected?}
+\addcontentsline{toc}{subsection}{J.1 Which Non-Customer Harm Categories Are Neglected?}
+
+Before inspecting full-model numbers, a simplified fixed-budget theorem clarifies how a developer allocates a
+given third-party safety budget $s_{iT} > 0$ across the five harm categories. Holding release, shares,
+attacker entry, victim defense, and defense-service pricing fixed, suppose category $k$ carries private
+per-exposure cost $\text{Bill}_k > 0$, social per-exposure cost $\text{Soc}_k > 0$, and common exponential
+decay slope $\text{Rate}_k > 0$ (normalized by category exposure mass).
+
+\noindent \textbf{Theorem T3 and Proposition T3' (Fixed-budget category allocation and neglect gap).}
+\emph{Minimizing $\sum_{k=1}^5 A_k e^{-\text{Rate}_k s_{iT,k}}$ over the simplex $\sum_k s_{iT,k} = s_{iT}$
+($s_{iT,k} \ge 0$) yields the unique allocation $s_{iT,k}(A) = [\log(\text{Rate}_k A_k / \mu_{iT}(A))]_+ /
+\text{Rate}_k$. Letting $\iota_k = \text{Bill}_k / \text{Soc}_k$ denote category $k$'s internalization ratio,
+whenever both the firm ($A = \text{Bill}$) and a social planner ($A = \text{Soc}$) invest strictly positively
+in category $k$,}
+\begin{equation*}
+s_{iT,k}^{\text{firm}} - s_{iT,k}^{\text{planner}} = \frac{\log \iota_k - \log(\mu_{iT}^{\text{firm}} / \mu_{iT}^{\text{planner}})}{\text{Rate}_k}.
+\tag{J.1}
+\end{equation*}
+\emph{Define category $k$'s neglect gap as $s_{iT,k}^{\text{planner}} - s_{iT,k}^{\text{firm}}$. If
+per-incident private cost takes the form $a_0 + b_0 p_{\text{eff},k} D_k + c_0 Z_k$ (with fixed incident cost
+$a_0 \ge 0$, legal liability $p_{\text{eff},k}$, and public censure $Z_k \ge 0$), then $\partial \iota_k /
+\partial D_k = -(a_0 + c_0 Z_k)/D_k^2 \le 0$: whenever per-incident fixed costs or censure do not scale
+proportionally with damage $D_k$, higher-severity harms have lower internalization ratios and receive
+relatively less protection within a fixed third-party budget.}
+
+\noindent \textbf{Numerical Finding 7 (Modest category neglect gaps that shift with solvency and censure).} In
+the full model under Medium liability and standard closed release with a fixed third-party budget of $s_{iT} =
+1.2$ (decay slope 5 per category), comparing the firm's marginal private allocation against a social planner's
+allocation shows modest relative underinvestment whose most-neglected category changes with both executable
+assets and censure structure (Table J1). Under uniform public censure and limited executable assets ($\bar{A}
+= 18$), high-severity bodily injury ($D_1 = 54$) suffers the largest shortfall ($0.053915$ resource units, or
+4.49\% of the fixed budget) because insolvency caps the developer's private payout on the most severe claims
+while fixed incident costs and flat censure dilute severity differences. Under harm-differentiated censure
+(where bodily injury carries higher censure and other private costs), the largest shortfall shifts to property
+and financial harm ($0.038484$, or 3.21\% of budget at $\bar{A} = 18$; $0.038093$, or 3.17\% at $\bar{A} =
+\infty$), closely followed by attributable systemic harm at $\bar{A} = 18$ ($0.036068$, or 3.01\%). Because
+source safety is chosen at the harm-category level rather than separately for individuals, small firms, and
+large firms within a category, this model cannot test the separate conjecture that large organizations with
+stronger litigation capacity receive greater protection.
+
+\tabletitle{Table J1. Five-category third-party safety neglect gaps at fixed budget $s_{iT} = 1.2$ (planner
+minus firm allocation)}
+
+\begingroup
+\footnotesize
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-8\tabcolsep\relax}
+\begin{longtable}{@{}L{0.210000\tablecontentwidth}R{0.195000\tablecontentwidth}R{0.195000\tablecontentwidth}R{0.200000\tablecontentwidth}R{0.200000\tablecontentwidth}@{}}
+\toprule
+\textbf{Harm category ($D_k$)} &
+\textbf{Uniform censure, $\bar{A}=18$} &
+\textbf{Uniform censure, $\bar{A}=\infty$} &
+\textbf{Differentiated censure, $\bar{A}=18$} &
+\textbf{Differentiated censure, $\bar{A}=\infty$} \\
+\midrule
+\endhead
+Bodily injury (54) &
+$+0.053915$ (+4.49\%) &
+$-0.009475$ ($-0.79\%$) &
+$+0.013823$ (+1.15\%) &
+$-0.035921$ ($-2.99\%$) \\
+Property \& financial (36) &
+$+0.022768$ (+1.90\%) &
+$+0.029573$ (+2.46\%) &
+$+0.038484$ (+3.21\%) &
+$+0.038093$ (+3.17\%) \\
+IP \& commercial (18) &
+$-0.077621$ ($-6.47\%$) &
+$-0.021114$ ($-1.76\%$) &
+$-0.043172$ ($-3.60\%$) &
+$+0.011185$ (+0.93\%) \\
+Privacy \& reputation (27) &
+$-0.040166$ ($-3.35\%$) &
+$-0.011023$ ($-0.92\%$) &
+$-0.045203$ ($-3.77\%$) &
+$-0.018210$ ($-1.52\%$) \\
+Attributable systemic (45) &
+$+0.041105$ (+3.43\%) &
+$+0.012039$ (+1.00\%) &
+$+0.036068$ (+3.01\%) &
+$+0.004853$ (+0.40\%) \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Fixed third-party budget $s_{iT} = 1.2$, Medium liability, standard closed release,
+category slope 5. Each entry reports $s_{iT,k}^{\text{planner}} - s_{iT,k}^{\text{firm}}$ (percent of 1.2
+budget in parentheses); column gaps sum to zero. Positive values indicate relative underinvestment by the firm
+within the fixed budget.}
+
+\noindent \textbf{Proof of Theorem T3 and Proposition T3'.} For any positive vector $A = (A_1, \dots, A_5)$
+and positive decay slopes $\text{Rate}_k$, $\sum_k A_k e^{-\text{Rate}_k s_{iT,k}}$ is strictly convex on the
+compact simplex $\sum_k s_{iT,k} = s_{iT}$, $s_{iT,k} \ge 0$. KKT conditions yield $s_{iT,k}(A) =
+[\log(\text{Rate}_k A_k / \mu_{iT}(A))]_+ / \text{Rate}_k$, with $\mu_{iT}(A)$ uniquely determined by budget
+exhaustion. When both $s_{iT,k}^{\text{firm}} > 0$ and $s_{iT,k}^{\text{planner}} > 0$, subtracting the two
+expressions directly gives equation (J.1). Differentiating $\iota_k = (a_0 + b_0 p_{\text{eff},k} D_k + c_0
+Z_k)/D_k$ with respect to $D_k$ yields $\partial \iota_k / \partial D_k = -(a_0 + c_0 Z_k)/D_k^2 \le 0$.
+$\square$
+
+\subsection*{J.2 Policy Frontiers under Ceilings on Harm and Unpaid Loss}
+\addcontentsline{toc}{subsection}{J.2 Policy Frontiers under Ceilings on Harm and Unpaid Loss}
+
+When the government additionally enforces a binding ceiling on aggregate non-customer physical harm $\bar{H}$
+or unpaid non-customer loss $\bar{U}$, tighter ceilings force tighter capability limits, with the liability
+tier rising within each cap level and falling back when the cap tightens, and weakly lower worst-equilibrium
+welfare. Tables J2A and J2B report, and Figure J1 plots for
+accounting A, the full constrained policy frontiers across all nine $(a, \kappa)$ combinations when the
+government chooses among liability tiers, open-release thresholds, and same-index universal capability caps at
+$\varphi = 6, \theta = 1$. Under delivered-capability accounting (A), tightening the physical-harm ceiling
+from 10.201 down to 4.736 shifts optimal policy along universal capability caps from Low2 ($-4.884$) through
+Low1 ($-5.135$), Medium1 ($-6.586$, for $\kappa \ge 2/3$), High1 ($-8.173$), Low0 ($-13.872$), Medium0
+($-14.278$), to High0 ($-14.813$); tightening the unpaid-loss ceiling from 7.749 down to 2.332 traces an
+analogous staircase. Under R\&D-capability accounting (B), open-release policies appear along intermediate
+segments of the frontier because open release retains full R\&D capability returns, creating higher harm
+ceilings (up to 15.422 at $a=2.0, \kappa=2/3$) and higher unconstrained welfare when $\kappa = 1/3$ ($-3.949$
+at $a=1.0$).
+
+\tabletitle{Table J2A. Physical-harm and unpaid-loss policy frontiers under delivered-capability accounting
+(A) ($\varphi = 6, \theta = 1$, no catastrophe)}
+
+\begingroup
+\footnotesize
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-6\tabcolsep\relax}
+\begin{longtable}{@{}R{0.065000\tablecontentwidth}R{0.070000\tablecontentwidth}L{0.432500\tablecontentwidth}L{0.432500\tablecontentwidth}@{}}
+\toprule
+\textbf{$a$} &
+\textbf{$\kappa$} &
+\textbf{Physical-harm ceiling, optimal policy, and $W_-$} &
+\textbf{Unpaid-loss ceiling, optimal policy, and $W_-$} \\
+\midrule
+\endhead
+1.0 &
+1/3 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 9.044 UC-L1 ($-5.135$); 10.201
+UC-L2 ($-4.884$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 4.277 UC-L0 ($-13.872$); 5.775 OT-H0 ($-11.381$); 6.889
+UC-L1 ($-5.135$); 7.749 UC-L2 ($-4.884$) \\
+1.0 &
+2/3 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 7.735 UC-H1 ($-8.173$); 8.347 UC-M1
+($-6.586$); 9.044 UC-L1 ($-5.135$); 10.201 UC-L2 ($-4.884$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 3.838 UC-H1 ($-8.173$); 5.192 UC-M1 ($-6.586$); 6.889 UC-L1
+($-5.135$); 7.749 UC-L2 ($-4.884$) \\
+1.0 &
+1.0 &
+Same as $(1.0, 2/3)$ &
+Same as $(1.0, 2/3)$ \\
+1.5 &
+1/3 &
+Same as $(1.0, 1/3)$ &
+Same as $(1.0, 1/3)$ \\
+1.5 &
+2/3 &
+Same as $(1.0, 2/3)$ &
+Same as $(1.0, 2/3)$ \\
+1.5 &
+1.0 &
+Same as $(1.0, 2/3)$ &
+Same as $(1.0, 2/3)$ \\
+2.0 &
+1/3 &
+Same as $(1.0, 1/3)$ &
+Same as $(1.0, 1/3)$, except at 5.775: OT-H0, OT-H1 ($-11.381$) \\
+2.0 &
+2/3 &
+Same as $(1.0, 2/3)$ &
+Same as $(1.0, 2/3)$ \\
+2.0 &
+1.0 &
+Same as $(1.0, 2/3)$ &
+Same as $(1.0, 2/3)$ \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Policy labels combine instrument (\texttt{OT} = open-release threshold; \texttt{UC} =
+universal capability cap), liability tier (\texttt{L}, \texttt{M}, \texttt{H}), and threshold index
+\texttt{0}–\texttt{5} ($0,\allowbreak 1.42562,\allowbreak 1.74,\allowbreak 2.21182,\allowbreak
+2.53372,\allowbreak 2.9$). Each breakpoint reports the guaranteed ceiling, winning policy, and
+worst-equilibrium welfare $W_-$.}
+
+\tabletitle{Table J2B. Physical-harm and unpaid-loss policy frontiers under R\&D-capability accounting (B)
+($\varphi = 6, \theta = 1$, no catastrophe)}
+
+\begingroup
+\footnotesize
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-6\tabcolsep\relax}
+\begin{longtable}{@{}R{0.065000\tablecontentwidth}R{0.070000\tablecontentwidth}L{0.432500\tablecontentwidth}L{0.432500\tablecontentwidth}@{}}
+\toprule
+\textbf{$a$} &
+\textbf{$\kappa$} &
+\textbf{Physical-harm ceiling, optimal policy, and $W_-$} &
+\textbf{Unpaid-loss ceiling, optimal policy, and $W_-$} \\
+\midrule
+\endhead
+1.0 &
+1/3 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 11.502 UC-L1 ($-3.949$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 4.277 UC-L0 ($-13.872$); 5.775 OT-H0 ($-11.381$); 8.019
+OT-M0 ($-10.222$); 10.508 OT-L0, OT-L1 ($-8.599$); 10.742 UC-L1 ($-3.949$) \\
+1.0 &
+2/3 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 11.544 OT-H0 ($-11.381$); 12.575
+UC-L1 ($-4.932$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 4.277 UC-L0 ($-13.872$); 5.775 OT-H0 ($-11.381$); 8.019
+OT-M0 ($-10.222$); 10.275 UC-H1, OT-H1 ($-6.993$); 10.643 UC-M1 ($-6.061$); 10.839 UC-L1 ($-4.932$) \\
+1.0 &
+1.0 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 11.544 OT-H0, OT-H1 ($-11.381$);
+13.070 UC-L1 ($-5.966$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 4.277 UC-L0 ($-13.872$); 5.775 OT-H0, OT-H1 ($-11.381$);
+8.019 OT-M0–M2 ($-10.222$)$^\dagger$; 8.257 UC-H1 ($-9.748$); 9.367 UC-M1 ($-7.962$); 10.387 UC-L1 ($-5.966$) \\
+1.5 &
+1/3 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 11.544 OT-H0 ($-11.381$); 12.825
+UC-L1 ($-5.608$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 4.277 UC-L0 ($-13.872$); 5.775 OT-H0 ($-11.381$); 8.019
+OT-M0 ($-10.222$); 10.508 OT-L0, OT-L1 ($-8.599$); 11.977 UC-L1 ($-5.608$) \\
+1.5 &
+2/3 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 11.544 OT-H0 ($-11.381$); 13.110
+OT-M0 ($-10.222$); 13.694 OT-M1 ($-10.104$); 14.029 UC-L1 ($-6.709$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 4.277 UC-L0 ($-13.872$); 5.775 OT-H0 ($-11.381$); 8.019
+OT-M0 ($-10.222$); 8.282 OT-M1 ($-10.104$); 10.508 OT-L0–L2 ($-8.599$); 11.784 UC-M1 ($-7.921$); 12.092 UC-L1
+($-6.709$) \\
+1.5 &
+1.0 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 7.735 UC-H1 ($-8.173$); 9.536 UC-M2
+($-6.705$); 12.881 UC-L4 ($-6.200$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 3.838 UC-H1 ($-8.173$); 5.916 UC-M2 ($-6.705$); 9.599 UC-L4
+($-6.200$) \\
+2.0 &
+1/3 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 11.544 OT-H0 ($-11.381$); 13.110
+OT-M0 ($-10.222$); 14.091 UC-L1 ($-7.204$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 4.277 UC-L0 ($-13.872$); 5.775 OT-H0 ($-11.381$); 8.019
+OT-M0 ($-10.222$); 10.508 OT-L0–L2 ($-8.599$); 13.160 UC-L1 ($-7.204$) \\
+2.0 &
+2/3 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 11.544 OT-H0 ($-11.381$); 13.110
+OT-M0, OT-M1 ($-10.222$); 14.223 OT-L0–L2 ($-8.599$); 15.422 UC-L1 ($-8.421$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 4.277 UC-L0 ($-13.872$); 5.775 OT-H0 ($-11.381$); 8.019
+OT-M0, OT-M1 ($-10.222$); 10.508 OT-L0–L2 ($-8.599$); 13.292 UC-L1 ($-8.421$) \\
+2.0 &
+1.0 &
+4.736 UC-H0 ($-14.813$); 5.148 UC-M0 ($-14.278$); 5.637 UC-L0 ($-13.872$); 7.735 UC-H1 ($-8.173$); 8.347 UC-M1
+($-6.586$); 12.267 UC-L3 ($-5.798$) &
+2.332 UC-H0 ($-14.813$); 3.183 UC-M0 ($-14.278$); 3.838 UC-H1 ($-8.173$); 5.192 UC-M1 ($-6.586$); 9.265 UC-L3
+($-5.798$) \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} $^\dagger$ At $(1.0, 1.0)$ on the unpaid-loss frontier, an unexcluded competing
+policy remains at the 8.019 breakpoint due to finite-grid outer bounds.}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/figOA1.pdf}
+  \figcaption{\textbf{Figure J1. The welfare cost of tighter ceilings on non-customer losses (full model,
+accounting A, $\varphi = 6$, $\theta = 1$, no catastrophe).} Worst-equilibrium welfare under the best policy
+as a function of the ceiling on (a) aggregate non-customer physical harm and (b) unpaid non-customer loss. The
+$\kappa = 1/3$ frontier is the same for $a = 1.0, 1.5, 2.0$, and the $\kappa = 2/3$ and $\kappa = 1$ frontiers
+coincide for every $a$. Labels give one optimal policy at each breakpoint; where policies tie (for example OT-H0 and OT-H1 at the
+unpaid-loss ceiling 5.775 for $a = 2.0$, $\kappa = 1/3$), only one representative is shown. Data: Table J2A.}
+\end{figure}
+
+\subsection*{J.3 Prior Safety Statements and Verification}
+\addcontentsline{toc}{subsection}{J.3 Prior Safety Statements and Verification}
+
+Consider a single verifiable safety measure $\iota \in \{0, 1\}$ costing $I > 0$ that lowers expected
+third-party accidents from $h_0$ to $h_1$ ($\Delta h = h_0 - h_1 > 0$), paired with a firm's choice between an
+ordinary statement ($\Upsilon = 0$) and a high-profile safety commitment ($\Upsilon = 1$) that brings fixed
+commercial benefit $B_{\text{stmt}}$. Private loss per incident is $K_\Upsilon = K_{\text{base}} +
+p_{\text{id}} R_\Upsilon$. Verification occurs with probability $p_{\text{ver}}$ and imposes a fine
+$F_{\text{mis}}$ for unfulfilled high-profile claims ($\Upsilon = 1, \iota = 0$). Expected profit is
+\begin{equation*}
+\pi(\Upsilon, \iota) = B_{\text{stmt}} \Upsilon - I \iota - K_\Upsilon h_\iota - p_{\text{ver}} F_{\text{mis}} \Upsilon (1 - \iota),
+\tag{J.2}
+\end{equation*}
+with optimal silent profit $V_0 = \max(-K_0 h_0, -I - K_0 h_1)$.
+
+\noindent \textbf{Proposition T-4 (Statement selection and verification thresholds).} \emph{(i) Without
+verification, if high-profile statements create a reputational buffer ($R_1 < R_0$), a firm's private gain
+from making a statement increases with baseline accident risk; if broken promises trigger reputational
+backlash ($R_1 > R_0$), lower-risk firms clear the statement threshold more easily. (ii) High-profile truthful
+compliance ($\Upsilon = 1, \iota = 1$) is optimal if and only if both incentive compatibility and
+participation hold:}
+\begin{equation*}
+p_{\text{ver}} F_{\text{mis}} \ge I - K_1 \Delta h, \qquad B_{\text{stmt}} - I - K_1 h_1 \ge V_0.
+\tag{J.3}
+\end{equation*}
+\emph{(iii) Raising verification penalties eliminates false claims, but if participation fails, stricter
+verification turns a false claim into silence, in which the firm adopts the safeguard only if $I < K_0 \Delta
+h$.}
+
+Three counterfactual cases illustrate the policy distinction (Table J3, setting $h_0 = 0.5, h_1 = 0.1,
+p_{\text{id}} = 0.5, K_{\text{base}} = 0, R_0 = 4, D_T = 6$, so $V_0 = -1.0$). Under a reputational buffer
+with moderate cost, expected misreporting penalties above 0.50 convert false claims into real compliance
+(generating net real welfare gain $6 \times 0.4 - 0.90 = 1.50$ before verification costs). Under reputational
+backlash, compliance is already privately optimal without penalties. When compliance cost is higher ($I =
+1.15$, still well below avoided social harm of 2.40), raising expected penalties above 0.60 eliminates false
+claims only by pushing the firm into silence and inaction; inducing adoption then requires either procurement
+rewards tied to verified safeguards (exceeding 0.15 here) or direct performance standards independent of
+voluntary statements. Simply encouraging firms to make more public commitments offers no welfare guarantee.
+
+\tabletitle{Table J3. Effect of verifying concrete safety commitments across three regimes (tractable
+counterfactuals)}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-6\tabcolsep\relax}
+\begin{longtable}{@{}L{0.230000\tablecontentwidth}L{0.180000\tablecontentwidth}R{0.260000\tablecontentwidth}L{0.330000\tablecontentwidth}@{}}
+\toprule
+\textbf{Regime} &
+\textbf{Parameters $(R_1, I, B_{\text{stmt}})$} &
+\textbf{False claim ($p_{\text{ver}}=0$) / Comply profit} &
+\textbf{Result of raising expected penalty $p_{\text{ver}} F_{\text{mis}}$} \\
+\midrule
+\endhead
+Reputational buffer &
+2, 0.90, 0.30 &
+$-0.20$ / $-0.70$ &
+Above 0.50: false claim turns into compliance \\
+Reputational backlash &
+7, 0.90, 0.30 &
+$-1.45$ / $-0.95$ &
+No penalty needed: compliance already dominates \\
+High compliance cost &
+2, 1.15, 0.10 &
+$-0.40$ / $-1.15$ &
+Above 0.60: firm switches to silence without safeguard \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} $h_0 = 0.5$, $h_1 = 0.1$, $p_{\text{id}} = 0.5$, $K_{\text{base}} = 0$, $R_0 = 4$,
+$D_T = 6$; best silent profit $V_0 = -1.0$ in all three cases.}
+
+\noindent \textbf{Proof of Proposition T-4.} Comparing payoffs in equation (J.2): given $\iota$, the gain from
+$\Upsilon = 1$ over $\Upsilon = 0$ at $p_{\text{ver}} = 0$ is $B_{\text{stmt}} + p_{\text{id}}(R_0 - R_1)
+h_\iota$, which increases in $h_\iota$ when $R_1 < R_0$ and decreases in $h_\iota$ when $R_1 > R_0$. Truthful
+compliance $(\Upsilon = 1, \iota = 1)$ beats false claims $(\Upsilon = 1, \iota = 0)$ iff $B_{\text{stmt}} - I
+- K_1 h_1 \ge B_{\text{stmt}} - K_1 h_0 - p_{\text{ver}} F_{\text{mis}} \iff p_{\text{ver}} F_{\text{mis}} \ge
+I - K_1 \Delta h$, and beats optimal silence iff $B_{\text{stmt}} - I - K_1 h_1 \ge V_0$. If the second
+inequality fails, raising $p_{\text{ver}} F_{\text{mis}}$ strictly above $I - K_1 \Delta h$ makes $(\Upsilon =
+1, \iota = 0)$ dominated by silence, so the firm chooses $\Upsilon = 0$; by the definition of $V_0$, it then
+adopts the safeguard if $I < K_0 \Delta h$, does not if $I > K_0 \Delta h$, and is indifferent at equality.
+$\square$
+
+\subsection*{J.4 Tripartite Feedback: Conditions for Closing the Vicious Circle}
+\addcontentsline{toc}{subsection}{J.4 Tripartite Feedback: Conditions for Closing the Vicious Circle}
+
+\noindent \textbf{Assumption 8 (Tripartite political feedback).} For a given external protection direction,
+public attention is $A_{\text{att}}$, effective enforcement is $E_{\text{enf}} = \mathcal{E}(A_{\text{att}})$,
+equilibrium firm protection is $s = \mathcal{S}(K(A_{\text{att}}, E_{\text{enf}}), E_{\text{enf}}, M)$, and
+next-period attention is $A_{\text{att}}' = \mathcal{H}(s)$. All maps are locally continuously differentiable
+with $\mathcal{E}_A, K_A, K_E \ge 0$, $\mathcal{S}_K > 0$, and $\mathcal{S}_E \ge 0$, while $\mathcal{H}_s$
+may be positive, negative, or zero.
+
+The base contest treats accountability $K$ and enforcement $w$ as given. Under Assumption 8, linking public
+attention $A_{\text{att}}$, effective enforcement $E_{\text{enf}} = \mathcal{E}(A_{\text{att}})$, firm
+protection $s = \mathcal{S}(K(A_{\text{att}}, E_{\text{enf}}), E_{\text{enf}}, M)$, and next-period attention
+$A_{\text{att}}' = \mathcal{H}(s)$ defines the composite attention map $T_{\text{fb}}(A_{\text{att}}) =
+\mathcal{H}(\mathcal{S}(K(A_{\text{att}}, \mathcal{E}(A_{\text{att}})), \mathcal{E}(A_{\text{att}}), M))$,
+with local derivative
+\begin{equation*}
+T_{\text{fb}}'(A_{\text{att}}) = \mathcal{H}_s \left[\mathcal{S}_K (K_A + K_E \mathcal{E}_A) + \mathcal{S}_E \mathcal{E}_A\right].
+\tag{J.4}
+\end{equation*}
+Whenever the bracketed transmission term is positive, the sign of $T_{\text{fb}}'$ matches the sign of
+$\mathcal{H}_s$. If repeated unaddressed harm induces \textbf{attention fatigue} ($\mathcal{H}_s > 0$: lower
+protection leads to lower subsequent attention), a fall in attention lowers next-period attention too, so
+feedback runs in the same direction; if harm triggers \textbf{outrage accumulation} ($\mathcal{H}_s < 0$), a
+fall in attention raises next-period attention, so feedback is self-correcting. The sign gives the direction of
+feedback, not its strength. A self-sustaining low-protection trap requires a fixed point $T_{\text{fb}}(A_L) =
+A_L$; near it, deviations shrink if $|T_{\text{fb}}'(A_L)| < 1$, which is sufficient for local asymptotic
+stability, grow if $|T_{\text{fb}}'(A_L)| > 1$, and depend on higher-order terms if $|T_{\text{fb}}'(A_L)| = 1$.
+Larger contested market rent $M$ shifts equilibrium protection $s$ downward at any attention level at which
+buyers reward that protection less than the average $\bar{\psi}$ (Proposition 2), without determining the sign
+of $T_{\text{fb}}'$.
+
+This condition points to three institutional breakpoints: independent inspection regimes that keep enforcement
+high even when $\mathcal{E}_A \approx 0$; direct victim liability claims and enterprise procurement rules that
+keep $K_T$ insulated from short-term media cycles; and reliable party-specific safety disclosure capable of
+raising $\psi_T, \psi_S$ past Proposition 2's threshold. Empirically, measuring how strongly the public blames
+firms for third-party versus user harm and how firms disclose third-party commitments are separate empirical
+questions pursued in companion studies rather than parameters estimated here.
+
+\noindent \textbf{Tripartite feedback (Appendix J.4).} Differentiating $T_{\text{fb}}(A_{\text{att}})$ by the
+chain rule yields equation (J.4). Near a fixed point $A_L = T_{\text{fb}}(A_L)$, $A_{t+1} - A_L =
+T_{\text{fb}}'(A_L)(A_t - A_L) + o(|A_t - A_L|)$, giving local asymptotic stability when
+$|T_{\text{fb}}'(A_L)| < 1$ and instability when $|T_{\text{fb}}'(A_L)| > 1$; when $|T_{\text{fb}}'(A_L)| = 1$
+the linear term does not decide. $\square$
+
+\subsection*{J.5 Cross-Country Resource Gaps}
+\addcontentsline{toc}{subsection}{J.5 Cross-Country Resource Gaps}
+
+To inspect asymmetric cross-country resource endowments in the R\&D contest (without any release-stage
+extensions), consider eight firms split evenly between Country A and Country B. Country A's four firms have
+relative endowments $(1, 0.91, 0.68, 0.57)$ scaled to sum to 24 resource units; Country B has two large
+conglomerates and two startups with a given startup-to-conglomerate ratio, scaled by the Country A-to-Country
+B total resource ratio (spanning 2 to 10, centered at 7.6; illustrative values). Table J4 and Figure J2 report how many of the eight firms
+invest strictly positively in third-party safety across the 18 endowment cells. When cross-country gaps widen
+and startups are small relative to conglomerates, the two smallest firms in Country B hit the zero-safety
+boundary of Proposition C, dropping the count of firms with positive source safety from 8 to 6. In the central
+cell (ratio 7.6, startup/conglomerate 0.50), all eight firms keep positive third-party safety, average
+third-party safety is 0.97218 in Country A versus 0.09288 in Country B, and industry physical harm
+$36\sum_i e^{-s_{iT}}$ is 186.8124. All cells use $M = 20$ and $K = (30, 18, 18)$.
+
+\tabletitle{Table J4. Number of firms (out of 8) with strictly positive third-party safety in the two-country
+base R\&D contest}
+
+\begingroup
+\small
+\setstretch{1.06}
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tablecontentwidth}{\dimexpr\linewidth-12\tabcolsep\relax}
+\begin{longtable}{@{}R{0.380000\tablecontentwidth}R{0.103333\tablecontentwidth}R{0.103333\tablecontentwidth}R{0.103333\tablecontentwidth}R{0.103333\tablecontentwidth}R{0.103333\tablecontentwidth}R{0.103333\tablecontentwidth}@{}}
+\toprule
+\textbf{Startup / conglomerate ratio (Country B) \textbackslash{} Country A / B resource ratio} &
+\textbf{2.0} &
+\textbf{4.0} &
+\textbf{6.0} &
+\textbf{7.6} &
+\textbf{8.0} &
+\textbf{10.0} \\
+\midrule
+\endhead
+0.25 &
+8 &
+8 &
+6 &
+6 &
+6 &
+6 \\
+0.50 &
+8 &
+8 &
+8 &
+8 &
+6 &
+6 \\
+1.00 &
+8 &
+8 &
+8 &
+8 &
+8 &
+8 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\tablenote{\emph{Notes:} Pure R\&D-stage base contest (Theorem T1) with 4 firms in Country A (total budget 24,
+relative shares $1, 0.91, 0.68, 0.57$) and 4 firms in Country B (two conglomerates, two startups;
+total budget 24 divided by the A-to-B resource ratio). $M = 20$, $K = (30, 18, 18)$. Release-stage extensions
+are off.}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=4.5in]{figures/figOA2.pdf}
+  \figcaption{\textbf{Figure J2. Firms that keep positive third-party safety in the two-country R\&D contest.}
+Number of firms (out of 8) with strictly positive third-party safety, by the Country A-to-Country B total
+resource ratio and the startup-to-conglomerate ratio in Country B. Data: Table J4.}
+\end{figure}
+\end{document}

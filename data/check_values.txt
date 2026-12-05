@@ -1,4 +1,4 @@
-Figure 2 (Section 5.1)
+Figure 2 (Section 3.1)
   [OK ] cooperation x: computed 2.128427, paper 2.128
   [OK ] cooperation s_U: computed 1.631075, paper 1.631
   [OK ] cooperation s_T: computed 1.120249, paper 1.12
@@ -14,7 +14,7 @@ wrote data/fig2a_allocation_vs_M.csv (81 rows)
   [OK ] layer 2 (competition): computed 0.194464, paper 0.194
   [OK ] total gap: computed 0.739030, paper 0.739
 wrote data/fig2b_three_levels.csv (3 rows)
-Figure 3 (Sections 5.2-5.3)
+Figure 3 (Sections 3.2-3.3)
   [OK ] Proposition C threshold log(30/18): computed 0.510826, paper 0.510826
   [OK ] B_safe=0.5 s_U: computed 0.500000, paper 0.5
   [OK ] B_safe=0.5 s_T: computed 0.000000, paper 0.0
@@ -26,7 +26,7 @@ wrote data/fig3b_psiT.csv (76 rows)
   [OK ] crossing psi_T: computed 0.762633, paper 0.763
   [OK ] s_T at psi_T=1: computed 1.171311, paper 1.171
   reference line: cooperative s_T = 1.120249; crossing point psi_T = 0.762633
-Figure 4 (Section 5.4; values must equal Table C3)
+Figure 4 (Section 3.4; values must equal Table C3)
   [OK ] n=2 case 1 s_T: computed 0.925785, paper 0.926
   [OK ] n=2 case 1 harm: computed 28.527851, paper 28.53
   [OK ] n=2 case 2 s_T: computed 0.925785, paper 0.926
@@ -59,16 +59,16 @@ Figure 4 (Section 5.4; values must equal Table C3)
   [OK ] n=8 case 3 harm: computed 72.000000, paper 72.0
 wrote data/fig4_nfirms.csv (5 rows)
   reference line in panel (a): two-firm cooperative s_T = 1.120
-Figure 5 (Section 5.5; copied from Tables F9 and F8)
+Figure 5 (Section 3.5; copied from Tables G6 and G5)
 wrote data/fig5a_decomposition.csv (11 rows)
-  components sum to 3.716; Table F9 net is +3.715 (rounding). Plot the net bar as +3.715.
+  components sum to 3.716; Table G6 net is +3.715 (rounding). Plot the net bar as +3.715.
 wrote data/fig5b_speed_gain.csv (4 rows)
-Figure 6 (Section 6.2; copied from Tables F2, F5, F4)
+Figure 6 (Sections 4.1-4.2; copied from Tables G1, G3, G2)
 wrote data/fig6a_liability_tiers.csv (81 rows)
 wrote data/fig6b_insurance_unpaid.csv (18 rows)
-  note: a = 1.5 and a = 2.0 coincide in Table F5; use distinct markers so both remain visible
+  note: a = 1.5 and a = 2.0 coincide in Table G3; use distinct markers so both remain visible
 wrote data/fig6c_negligence.csv (6 rows)
-Figure 7 (Section 6.3)
+Figure 7 (Section 4.3)
 wrote data/fig7a_regimes.csv (111 rows)
   [OK ] both covered, strong: peak: computed 10.958529, paper 10.96
   [OK ]   at floor: computed 1.620179, paper 1.62
@@ -125,9 +125,9 @@ wrote data/figC2_unilateral.csv (37 rows)
   [OK ] only firm 1: firm 2 s_T: computed 0.926765, paper 0.927
   [OK ] both: firm 2 s_T: computed 1.522173, paper 1.522
   [OK ] K_T=18 incidents: computed 0.792440, paper 0.792
-Figure C3 (copied from Table C4)
-wrote data/figC3_two_country.csv (18 rows)
-Figure F1 (copied from Table F3A, accounting A)
-wrote data/figF1_frontier.csv (24 rows)
+Figure J2 (Appendix J.5; copied from Table J4)
+wrote data/figJ2_two_country.csv (18 rows)
+Figure J1 (Appendix J.2; copied from Table J2A, accounting A)
+wrote data/figJ1_frontier.csv (24 rows)
   each row is a breakpoint: for any ceiling at or above it (up to the next breakpoint) the listed policy is optimal
 ALL CHECKS PASSED

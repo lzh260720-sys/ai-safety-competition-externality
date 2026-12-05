@@ -1,0 +1,36 @@
+== 1. Section 3.1, eq. (7) and the two layers ==
+  [OK ] eq.(7) first term (cooperation minus optimum), T: computed -0.544566, paper -0.545
+  [OK ] eq.(7) second term (competition minus cooperation), T: computed -0.194464, paper -0.194
+  [OK ] sum equals s_T^N - s_T^W: computed -0.739030, paper -0.7390297491184398
+  [OK ] s_T^N when firms pay the full harm (K = D): computed 1.421459, paper 1.421
+  [OK ] race share of gap when K = D first: computed 0.243356, paper 0.243
+  [OK ] remaining (partial internalization) share: computed 0.495674, paper 0.496
+  [OK ] welfare cost of competition at benchmark K (C - N): computed 6.093388, paper 6.09
+  [OK ] welfare cost of race once K = D (W - N(K=D)): computed 1.847733, paper 1.85
+  [OK ] total welfare gap (W - N): computed 12.006722, paper 12.01
+== 2. Remark 1, uniform multiplier ==
+  [OK ] Lambda^W = M/(4 x^W): computed 4.209192, paper 4.209
+  [OK ] mu_W = F'(x^W): computed 6.812124, paper 6.812
+  [OK ] multiplier: computed 1.617897, paper 1.62
+  [OK ] equilibrium x under K = mult*D equals x^W: computed 1.187876, paper 1.187876443520138
+  [OK ] equilibrium s_U under K = mult*D equals s^W: computed 1.482493, paper 1.4824934809639843
+  [OK ] equilibrium s_T under K = mult*D equals s^W: computed 1.664815, paper 1.664815037757939
+  [OK ] equilibrium s_S under K = mult*D equals s^W: computed 1.664815, paper 1.664815037757939
+  [OK ] exact pay K = D: s_T^N(K=D) < s_T^W (gap): computed 0.243356, paper 0.243
+== 3. Section 3.2, equal cut ==
+  [OK ] s^C - s^N, class U: computed 0.194464, paper 0.194
+  [OK ] s^C - s^N, class T: computed 0.194464, paper 0.194
+  [OK ] s^C - s^N, class S: computed 0.194464, paper 0.194
+== 4. Condition (11), Figure 7a regime (iv) ==
+  [OK ] delta * floor * min g = 3 * 2.2 * exp(-6): computed 0.016360, paper 0.0164
+== 5. Appendix D.3 convex-expansion example (solved from the v4 parameters) ==
+  [OK ] optimal K_T: computed 3.345929, paper 3.35
+  [OK ] welfare gain of optimal liability over K_T = 2.4: computed 0.161756, paper 0.162
+  [OK ] capability at K_T = 2.4: computed 3.135290, paper 3.135
+  [OK ] capability at optimal K_T: computed 3.043941, paper 3.044
+  [OK ] capability % change: computed -2.913564, paper -2.9
+  [OK ] capability under hard floor s_T >= 3.3: computed 2.838918, paper 2.839
+  [OK ] user safety at K_T = 2.4: computed 1.204116, paper 1.204
+  [OK ] user safety under the floor: computed 1.085567, paper 1.086
+  [OK ] welfare change under the floor: computed -0.653067, paper -0.653
+ALL OK
