@@ -4,6 +4,8 @@ Replication code, figure data, numerical checks, and the online appendix for the
 
 > Zihong Liu, *How Competition Crowds Out AI Safety for Non-Customers and Society*, School of Economics, Nanjing University of Posts and Telecommunications, working paper, December 2026.
 
+**Main text (PDF):** [`paper/paper3_v4.pdf`](paper/paper3_v4.pdf)
+
 **All numerical values in the paper and in this repository are illustrative.** The parameters are chosen to show the mechanisms of the model; they are not estimates of any real firm, product, or market.
 
 Table, figure, and section labels in this repository follow the December 2026 version of the paper (main text: Tables 1, 2, C1 to C4 and D1, Figures 1 to 7, C1 and C2; online appendix: Tables F1, F2, G1 to G9, J1 to J4, Figures J1 and J2).
@@ -12,6 +14,7 @@ Table, figure, and section labels in this repository follow the December 2026 ve
 
 | Path | What it is |
 |---|---|
+| `paper/paper3_v4.pdf` | Main text of the paper, December 2026 version (44 pages; Appendices A to E) |
 | `online_appendix/paper3_online_appendix_v4.pdf` | Online appendix (Appendices F to J): full model specification and solution, additional full-model results (Tables G1 to G9), solution methods and verification checks, replication scope, further extensions (Tables J1 to J4, Figures J1 and J2) |
 | `online_appendix/paper3_online_appendix_v4.tex`, `online_appendix/figures/` | LaTeX source of the online appendix and the two figures it includes |
 | `fig_data.py` | Recomputes every model-based number in Figures 2 to 7, C1, C2, J1 and J2, writes the CSV files in `data/`, and checks each value against the number printed in the paper |
@@ -74,6 +77,7 @@ The author used AI assistants (Claude, GPT, Gemini and Codex) for coding, numeri
 
 本仓库是论文《How Competition Crowds Out AI Safety for Non-Customers and Society》（刘籽宏，2026 年 12 月）的复现代码、作图数据、数值核对脚本和在线附录。文中所有数值都是示意性的，不是对真实企业或市场的估计。
 
+* `paper/paper3_v4.pdf`：论文主文 PDF（12 月版，44 页）。
 * `online_appendix/`：在线附录（附录 F 到 J）的 PDF 和 LaTeX 源文件。
 * `fig_data.py`：重算图 2 到 7、C1、C2、J1、J2 的数据。运行 `python fig_data.py`（需要 numpy、scipy），最后一行显示 `ALL CHECKS PASSED` 即复现成功。
 * `code/checks/check_v4.py`：核对 12 月版新写进去的数（式 (7)、Remark 1、附录 D.3 凸成本例子等）。在 `code/checks` 目录下运行 `python check_v4.py`，最后一行显示 `ALL OK`。
