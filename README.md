@@ -6,6 +6,8 @@ Replication code, figure data, numerical checks, and the online appendix for the
 
 **Main text (PDF):** [`paper/paper3_v4.pdf`](paper/paper3_v4.pdf)
 
+**Preprint (SSRN):** <https://ssrn.com/abstract=7786599>
+
 **All numerical values in the paper and in this repository are illustrative.** The parameters are chosen to show the mechanisms of the model; they are not estimates of any real firm, product, or market.
 
 Table, figure, and section labels in this repository follow the December 2026 version of the paper (main text: Tables 1, 2, C1 to C4 and D1, Figures 1 to 7, C1 and C2; online appendix: Tables F1, F2, G1 to G9, J1 to J4, Figures J1 and J2).
@@ -69,6 +71,25 @@ The code in `code/` predates the paper's notation.
 
 Rounding notes: in Figure 2(b) the two layers are 0.5446 and 0.1945 (printed as 0.545 and 0.194, total 0.739); in the full-model welfare decomposition (Table G6) the components sum to 3.716 because of rounding, while the printed net change is +3.715.
 
+## How to cite
+
+Please cite the SSRN preprint:
+
+> Liu, Zihong. 2026. "How Competition Crowds Out AI Safety for Non-Customers and Society." Working paper, SSRN. https://ssrn.com/abstract=7786599
+
+```bibtex
+@techreport{liu2026competition,
+  author      = {Liu, Zihong},
+  title       = {How Competition Crowds Out AI Safety for Non-Customers and Society},
+  institution = {School of Economics, Nanjing University of Posts and Telecommunications},
+  type        = {Working Paper},
+  year        = {2026},
+  month       = dec,
+  note        = {SSRN preprint},
+  url         = {https://ssrn.com/abstract=7786599}
+}
+```
+
 ## Use of AI tools
 
 The author used AI assistants (Claude, GPT, Gemini and Codex) for coding, numerical cross-checks, drafting and editing. The model, results, and all claims in the paper are the author's responsibility, and every number in the figures is checked by `fig_data.py` against the paper.
@@ -77,6 +98,7 @@ The author used AI assistants (Claude, GPT, Gemini and Codex) for coding, numeri
 
 本仓库是论文《How Competition Crowds Out AI Safety for Non-Customers and Society》（刘籽宏，2026 年 12 月）的复现代码、作图数据、数值核对脚本和在线附录。文中所有数值都是示意性的，不是对真实企业或市场的估计。
 
+* 预印本（SSRN）：<https://ssrn.com/abstract=7786599>，引用请用上面 How to cite 里的格式。
 * `paper/paper3_v4.pdf`：论文主文 PDF（12 月版，44 页）。
 * `online_appendix/`：在线附录（附录 F 到 J）的 PDF 和 LaTeX 源文件。
 * `fig_data.py`：重算图 2 到 7、C1、C2、J1、J2 的数据。运行 `python fig_data.py`（需要 numpy、scipy），最后一行显示 `ALL CHECKS PASSED` 即复现成功。
